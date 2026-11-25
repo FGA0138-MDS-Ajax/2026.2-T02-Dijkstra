@@ -58,20 +58,28 @@ function sincronizarPeriodoVisualizacao(selectPeriodo, anoAlvo) {
     }
 }
 
-function aplicarPadraoEvolucao() {
+let ignorandoEspelhoVisualizacao = false;
+
+function aplicarPadraoEvolucao(forcar = false) {
     const selectEstado = document.getElementById("linha-tempo-estado");
     const selectDimensao = document.getElementById("linha-tempo-dimensao");
     const selectVisEstado = document.getElementById("visualizacao-estado");
     const selectPeriodo = document.getElementById("visualizacao-periodo");
     
     if (!selectEstado || !selectDimensao) return;
+    if (!forcar && selectEstado.value) return;
 
     const opcaoValida = [...selectEstado.options].find(o => o.value !== "");
     if (!opcaoValida) return;
 
     selectEstado.value = opcaoValida.value;
     selectDimensao.value = "idhm_geral";
-    selectEstado.dispatchEvent(new Event("change"));
+    ignorandoEspelhoVisualizacao = true;
+    try {
+        selectEstado.dispatchEvent(new Event("change"));
+    } finally {
+        ignorandoEspelhoVisualizacao = false;
+    }
 
     if (selectVisEstado) {
         selectVisEstado.value = opcaoValida.value;
@@ -94,8 +102,8 @@ function espelharEstadoNaVisualizacao() {
     const selectVisEstado = document.getElementById("visualizacao-estado");
     if (!selectEstado || !selectVisEstado) return;
 
-    selectEstado.addEventListener("change", (evento) => {
-        if (!evento.isTrusted) return; // mudanças feitas pelo código (mapa, padrão) já se cuidam
+    selectEstado.addEventListener("change", () => {
+        if (ignorandoEspelhoVisualizacao) return; // mudanças feitas pelo código (mapa, padrão) já se cuidam
         selectVisEstado.value = selectEstado.value;
         selectVisEstado.dispatchEvent(new Event("change"));
     });
@@ -113,7 +121,12 @@ function preencherSecoesDoEstado(uf, ano, dimensao = "idhm_geral") {
         // se a dimensão do filtro não existir no select da linha do tempo, usa IDHM geral
         const temDimensao = [...selectLinhaDimensao.options].some(o => o.value === dimensao);
         selectLinhaDimensao.value = temDimensao ? dimensao : "idhm_geral";
-        selectLinhaEstado.dispatchEvent(new Event("change"));
+        ignorandoEspelhoVisualizacao = true;
+        try {
+            selectLinhaEstado.dispatchEvent(new Event("change"));
+        } finally {
+            ignorandoEspelhoVisualizacao = false;
+        }
     }
 
     // 2. Tabela e gráfico do estado
@@ -212,7 +225,7 @@ function iniciar(){
     
     document.getElementById("linha-tempo-limpar")?.addEventListener("click", (e) => {
         e.preventDefault();
-        aplicarPadraoEvolucao();
+        aplicarPadraoEvolucao(true);
     });    
     
     setTimeout(() => {
