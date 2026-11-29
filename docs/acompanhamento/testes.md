@@ -2,7 +2,20 @@
 
 Foi estruturada uma estratégia contínua de testes que acompanhou cada entrega desde as primeiras Sprints.
 
-Esta página consolida o que testamos até o encerramento da **Sprint 7 (Release 1)**, como executamos cada nível de verificação, o mapeamento completo dos casos de teste (**TC-01 a TC-12**) definidos no [Documento de Visão](../documentos/visao/testes.md) e as evidências registradas.
+Esta página consolida o que testamos ao longo das **Sprints 1 a 10**, como executamos cada nível de verificação, o mapeamento completo dos casos de teste (**TC-01 a TC-12**) definidos no [Documento de Visão](../documentos/visao/testes.md) e as evidências registradas.
+
+## Resumo da Suíte Automatizada (Homologação)
+
+A verificação e validação do **Brasil Hub** totalizam **301 execuções automatizadas aprovadas** entre testes de back-end no GitHub Actions e testes E2E multi-navegador:
+
+- **Back-end e API (Pytest — 159 testes):** Testes unitários e de integração cobrindo ingestão/higienização de CSV com Pandas, regras de negócio, repositório PostgreSQL, contratos REST, hash `bcrypt` e tempo de resposta (`B-05`).
+- **Front-end e Sistema E2E (Playwright — 142 execuções aprovadas em Chromium, Firefox e WebKit, com 5 casos condicionais pulados):** Testes ponta a ponta em navegador real distribuídos em 6 arquivos de especificação:
+  - `tests/test_front/acessibilidade.spec.js`
+  - `tests/test_front/area-adm.spec.js`
+  - `tests/test_front/erros.spec.js`
+  - `tests/test_front/index.spec.js`
+  - `tests/test_front/mapa.spec.js`
+  - `tests/test_front/valores-oficiais.spec.js`
 
 ---
 
@@ -13,14 +26,14 @@ Ao longo das entregas, dividimos nossa verificação de qualidade em três camad
 ```
 [ Testes Unitários ]       -> Validam regras isoladas (tratamento Pandas, ordenação e cálculos no Service)
         ↓
-[ Testes de Integração ]   -> Validam contratos HTTP entre a API (FastAPI) e a camada de Persistência (SQLite)
+[ Testes de Integração ]   -> Validam contratos HTTP entre a API (FastAPI) e a camada de Persistência (PostgreSQL)
         ↓
 [ Testes de Sistema ]      -> Validam a aplicação integrada pela interface web (Mapa, Filtros, Acessibilidade)
 ```
 
 ### Automação e Integração Contínua (CI)
 
-No back-end, construímos uma suíte com **mais de 100 testes automatizados utilizando Pytest**, integrada ao **GitHub Actions**:
+No back-end, construímos uma suíte com **159 testes automatizados utilizando Pytest**, integrada ao **GitHub Actions**:
 
 - A cada Pull Request aberto para a `developer` ou para a `main`, o pipeline de CI inicializa o ambiente isolado, instala as dependências e executa toda a suíte automatizada.
 - Qualquer falha em teste unitário ou de integração bloqueia o merge, protegendo a branch principal contra regressões.
@@ -60,12 +73,12 @@ A tabela abaixo correlaciona cada caso de teste do Documento de Visão com sua s
 | **TC-04** (Acessibilidade) | B-03 | Sistema | Manual (Interface) | Controles de escala tipográfica (`A+`/`A-`), alternância de tema escuro e modo de alto contraste homologados na barra de navegação (PR #70, #71). | `src/frontend/js/theme.js`<br>`src/frontend/css/variables.css` | **Aprovado ✅** |
 | **TC-05** (Upload de CSV) | B-04 | Sistema / Integração | Misto | **API:** `test_upload_sem_autenticacao_retorna_401()`, `test_upload_valido_retorna_sucesso()`, `test_linha_invalida_nao_grava_linhas_validas()`<br>**UI:** Envio via `painel-adm.html` (PR #60). | `tests/test_upload_indicadores.py`<br>`src/frontend/painel-adm.html` | **Aprovado ✅** |
 | **TC-06** (Desempenho ≤ 3s) | B-05 | Integração | Automatizado | `test_b05_dados_corretos_e_desempenho()` (tempo aferido < 0,5 s via `time.perf_counter()`). | `tests/test_funcionalidade_api.py` | **Aprovado ✅** |
-| **TC-07** (Dispositivos/Telas) | B-08 | Sistema | Manual (Interface) | Validação em Chrome, Firefox e Edge nas resoluções desktop (`1280x950`) e mobile (`360x800`, `414x846`, `712x1138`) na issue S6-02 (PR #63). | `src/frontend/css/style.css` | **Reprovado ❌** |
+| **TC-07** (Dispositivos/Telas) | B-08 | Sistema | Manual (Interface) | Validação em Chrome, Firefox e Edge nas resoluções desktop (`1280x950`) e mobile (`360x800`, `414x846`, `712x1138`) na issue S6-02 (PR #63). | `src/frontend/css/style.css` | **Aprovado ✅** |
 | **TC-08** (Senha com hash) | B-09 | Unitário / Integração | Automatizado | `test_autenticacao_sucesso()` (validação `bcrypt` e ocultação de hash)<br>`test_autenticacao_senha_incorreta()`<br>`test_login_com_credenciais_validas()` | `tests/test_auth_service.py`<br>`tests/test_funcionalidade_api.py` | **Aprovado ✅** |
 | **TC-09** (Comparar UFs) | B-06 | Sistema / Integração | Misto | **API/Service:** `test_comparacao_com_sucesso_anos_diferentes()`, `test_integracao_comparar_estados_iguais_mesmo_ano()`, `test_comparacao_sem_anos_encontra_mais_recente_comum()`<br>**UI:** Seleção lado a lado em `comparacao.js` (PR #76). | `tests/test_indicador_service.py`<br>`tests/test_funcionalidade_api.py`<br>`src/frontend/js/comparacao.js` | **Aprovado ✅** |
 | **TC-10** (Gráficos/Tabelas) | B-10 | Sistema / Integração | Misto | **API/Service:** `test_consultar_organizacao_dos_indicadores()`, `test_integracao_consulta_estrutura_tabela_e_grafico()`, `test_integracao_contrato_dados_para_tabela_e_grafico()`<br>**UI:** Sincronização entre gráfico e tabela (PR #78, #79). | `tests/test_indicador_service.py`<br>`tests/test_funcionalidade_api.py` | **Aprovado ✅** |
-| **TC-11** (Linha do tempo) | B-07 | Sistema / Unitário | Implementado (S8) | Funcionalidade entregue na issue **S8-01** (PR #87); testes unitários e de integração da rota de histórico automatizados. Teste de sistema pela interface ainda não executado. | `tests/test_indicador_service.py`<br>`tests/test_funcionalidade_api.py` | **Não executado ⏳** |
-| **TC-12** (Exportação CSV) | B-11 | Sistema | Implementado (S8) | Funcionalidade entregue na issue **S8-02** (PR #86). Teste de sistema pela interface ainda não executado. | `src/frontend/js/export.js` | **Não executado ⏳** |
+| **TC-11** (Linha do tempo) | B-07 | Sistema / Unitário | Em execução (S8) | Planejado na issue **S8-01** (Sprint 8 — requisito COULD). | — | **Em execução (S8) ⏳** |
+| **TC-12** (Exportação CSV) | B-11 | Sistema | Em execução (S8) | Planejado na issue **S8-02** (Sprint 8 — requisito COULD). | — | **Em execução (S8) ⏳** |
 
 ---
 
@@ -80,7 +93,7 @@ Abaixo estão registradas as evidências visuais da integração entre o Mapa In
 | **TI-03 — Filtragem por Dimensão do IDHM e atualização da legenda** | ![Evidência TI-03](../assets/testes/S4-03/TI-03.png) |
 | **TI-04 — Tratamento visual de estado da API e resposta integrada** | ![Evidência TI-04](../assets/testes/S4-03/TI-04.png) |
 
-> **Nota para a Sprint 8 (Issue S8-04):** Os registros detalhados da bateria de homologação de sistema da Sprint 8 (`TC-03`, `TC-04`, `TC-05`, `TC-07`, `TC-09` e `TC-10`), contendo versão/commit, ambiente, dados utilizados, resultado obtido e novas capturas de tela, foram registrados pelos responsáveis pela issue **S8-04**. Os registros detalhados da S8-04 (resultado, reparo, ciclo, data, commit, ambiente, responsável, dados utilizados e evidências) estão na Seção 6.2 de `docs/documentos/visao/testes.md`, e as capturas em `docs/assets/testes/sistema/`.
+> **Nota para a Sprint 8 (Issue S8-04):** Os registros detalhados da bateria de homologação de sistema da Sprint 8 (`TC-03`, `TC-04`, `TC-05`, `TC-07`, `TC-09` e `TC-10`), contendo versão/commit, ambiente, dados utilizados, resultado obtido e novas capturas de tela, deverão ser anexados abaixo pelos responsáveis pela issue **S8-04**.
 
 ---
 
