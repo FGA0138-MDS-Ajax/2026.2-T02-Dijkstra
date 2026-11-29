@@ -2,21 +2,21 @@
 
 Foi estruturada uma estratégia contínua de testes que acompanhou cada entrega desde as primeiras Sprints.
 
-Esta página consolida o que testamos até o encerramento da **Sprint 7 (Release 1)**, como executamos cada nível de verificação, o mapeamento completo dos casos de teste (**TC-01 a TC-12**) definidos no [Documento de Visão](../documentos/visao/testes.md) e as evidências registradas.
+Esta página consolida o que testamos ao longo das **Sprints 1 a 10**, como executamos cada nível de verificação, o mapeamento completo dos casos de teste (**TC-01 a TC-12**) definidos no [Documento de Visão](../documentos/visao/testes.md) e as evidências registradas.
 
-## Resumo da Suíte Automatizada (Ciclo 1 — Homologação)
+## Resumo da Suíte Automatizada (Homologação)
 
-A verificação e validação do **Brasil Hub** totalizam **142 testes automatizados** executados continuamente via GitHub Actions e homologados na versão de produção:
+A verificação e validação do **Brasil Hub** totalizam **301 execuções automatizadas aprovadas** entre testes de back-end no GitHub Actions e testes E2E multi-navegador:
 
-- **Back-end e API (Pytest — 108 testes):** Testes unitários e de integração cobrindo ingestão/higienização de CSV com Pandas, regras de negócio, repositório PostgreSQL/SQLite, contratos REST, hash `bcrypt` e tempo de resposta (`B-05`).
-- **Front-end e Sistema E2E (Playwright — 34 testes):** Testes ponta a ponta em navegador real distribuídos em 6 arquivos de especificação:
-  - `tests/e2e/acessibilidade.spec.js`
-  - `tests/e2e/area-adm.spec.js`
-  - `tests/e2e/erros.spec.js`
-  - `tests/e2e/index.spec.js`
-  - `tests/e2e/mapa.spec.js`
-  - `tests/e2e/valores-oficiais.spec.js`
-  
+- **Back-end e API (Pytest — 159 testes):** Testes unitários e de integração cobrindo ingestão/higienização de CSV com Pandas, regras de negócio, repositório PostgreSQL, contratos REST, hash `bcrypt` e tempo de resposta (`B-05`).
+- **Front-end e Sistema E2E (Playwright — 142 execuções aprovadas em Chromium, Firefox e WebKit, com 5 casos condicionais pulados):** Testes ponta a ponta em navegador real distribuídos em 6 arquivos de especificação:
+  - `tests/test_front/acessibilidade.spec.js`
+  - `tests/test_front/area-adm.spec.js`
+  - `tests/test_front/erros.spec.js`
+  - `tests/test_front/index.spec.js`
+  - `tests/test_front/mapa.spec.js`
+  - `tests/test_front/valores-oficiais.spec.js`
+
 ---
 
 ## 1. Arquitetura de Testes na Prática
@@ -26,14 +26,14 @@ Ao longo das entregas, dividimos nossa verificação de qualidade em três camad
 ```
 [ Testes Unitários ]       -> Validam regras isoladas (tratamento Pandas, ordenação e cálculos no Service)
         ↓
-[ Testes de Integração ]   -> Validam contratos HTTP entre a API (FastAPI) e a camada de Persistência (SQLite)
+[ Testes de Integração ]   -> Validam contratos HTTP entre a API (FastAPI) e a camada de Persistência (PostgreSQL)
         ↓
 [ Testes de Sistema ]      -> Validam a aplicação integrada pela interface web (Mapa, Filtros, Acessibilidade)
 ```
 
 ### Automação e Integração Contínua (CI)
 
-No back-end, construímos uma suíte com **mais de 100 testes automatizados utilizando Pytest**, integrada ao **GitHub Actions**:
+No back-end, construímos uma suíte com **159 testes automatizados utilizando Pytest**, integrada ao **GitHub Actions**:
 
 - A cada Pull Request aberto para a `developer` ou para a `main`, o pipeline de CI inicializa o ambiente isolado, instala as dependências e executa toda a suíte automatizada.
 - Qualquer falha em teste unitário ou de integração bloqueia o merge, protegendo a branch principal contra regressões.

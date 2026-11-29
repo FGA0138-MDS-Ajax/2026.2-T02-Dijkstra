@@ -25,9 +25,9 @@ Desenvolvido na disciplina de **Métodos de Desenvolvimento de Software (UnB/FGA
 
 <div class="bh-stats-bar" markdown>
 
-| 27 UFs | 1.728 REGISTROS | 11/11 (B-01..B-11) | 142 TESTES + CI |
+| 27 UFs | 1.728 REGISTROS | 11/11 (B-01..B-11) | 301 EXECUÇÕES + CI |
 | :---: | :---: | :---: | :---: |
-| **COBERTURA TERRITORIAL (1991–2024)** | **4 DIMENSÕES × 16 PERÍODOS** | **REQUISITOS IMPLEMENTADOS** | **108 PYTEST + 34 PLAYWRIGHT** |
+| **COBERTURA TERRITORIAL (1991–2024)** | **4 DIMENSÕES × 16 PERÍODOS** | **REQUISITOS IMPLEMENTADOS** | **159 PYTEST + 142 PLAYWRIGHT** |
 
 </div>
 
@@ -67,7 +67,7 @@ Desenvolvido na disciplina de **Métodos de Desenvolvimento de Software (UnB/FGA
 
     ---
 
-    Rastreabilidade semanal das Sprints 01 a 09, entregas por dupla, dailies documentadas, retrospectivas e atas de reunião.
+    Rastreabilidade semanal das Sprints 01 a 10, entregas por dupla, dailies documentadas, retrospectivas e atas de reunião.
 
     [Inspecionar Sprints →](acompanhamento/sprints/sprint01/sprint01.md)
 
@@ -76,7 +76,7 @@ Desenvolvido na disciplina de **Métodos de Desenvolvimento de Software (UnB/FGA
 
     ---
 
-    Estratégia em três níveis (108 testes Pytest + 34 testes E2E Playwright), pipeline no GitHub Actions e evidências de homologação.
+    Estratégia em três níveis (159 testes Pytest + 142 testes E2E Playwright), pipeline no GitHub Actions e evidências de homologação.
 
     [Ver Matriz de Qualidade →](acompanhamento/testes.md)
 
@@ -97,7 +97,7 @@ Desenvolvido na disciplina de **Métodos de Desenvolvimento de Software (UnB/FGA
 | :--- | :--- | :--- |
 | **01. Apresentação (Client-Side)** | `HTML5` · `CSS3 Custom Properties` · `ES6 Modules` · `Leaflet.js` · `SVG` | Renderização coroplética das 27 UFs com zoom automático, comparação lado a lado (`B-06`), série temporal (`B-07`), gráficos/tabelas (`B-10`), exportação CSV (`B-11`) e acessibilidade (`B-03`). |
 | **02. Aplicação & Serviços (API)** | `Python 3.12` · `FastAPI` · `Pydantic v2` · `Pandas` · `bcrypt` | Validação de contratos REST (`/api/indicadores`, `/comparar`, `/historico`, `/admin`), higienização tabular de CSVs (`B-04`) e autenticação com derivação criptográfica (`B-09`). |
-| **03. Persistência & Qualidade** | `PostgreSQL (Supabase)` · `Pytest` · `Playwright` · `Docker` · `GitHub Actions` | Armazenamento transacional dos 1.728 registros históricos em nuvem, implantação serverless na **Vercel** e pipeline CI validando 142 testes e latência ≤ 3s (`B-05`). |
+| **03. Persistência & Qualidade** | `PostgreSQL (Supabase)` · `Pytest` · `Playwright` · `Docker` · `GitHub Actions` | Armazenamento transacional dos 1.728 registros históricos em nuvem, implantação serverless na **Vercel**, pipeline CI validando 159 testes Pytest + latência ≤ 3s (`B-05`) e 142 execuções E2E no Playwright. |
 
 ## Ficha Institucional
 

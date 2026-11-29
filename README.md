@@ -192,7 +192,7 @@ docker compose down
 
 ## Testes e qualidade de software
 
-A suíte conta com **116 testes automatizados** no Pytest, cobrindo processamento de CSV, integridade relacional, autenticação segura, validações da API e verificação de tempo de resposta.
+A suíte conta com **159 testes automatizados** no Pytest, cobrindo processamento de CSV, integridade relacional, autenticação segura, validações da API e verificação de tempo de resposta.
 
 Os testes de integração são executados automaticamente a cada Pull Request no **GitHub Actions**, subindo uma instância isolada de PostgreSQL 17 em ambiente de CI.
 
