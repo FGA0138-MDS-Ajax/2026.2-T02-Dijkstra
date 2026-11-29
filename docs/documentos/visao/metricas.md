@@ -2,21 +2,22 @@
 
 ## 5.1. GQM de medições
 
-O acompanhamento das métricas será feito utilizando a estrutura Goal-Question-Metric. A Tabela 14 define o objetivo geral, e a Tabela 15 estabelece a métrica de velocidade da equipe. A Tabela 16 define o objetivo de medição da qualidade técnica das entregas, e as Tabelas 17 e 18 detalham as métricas de defeitos e de débito técnico.
+O acompanhamento das métricas será feito utilizando a estrutura Goal-Question-Metric (BASILI; CALDIERA; ROMBACH, 1994), em que um objetivo de medição (Goal) é desdobrado em perguntas (Questions) e cada pergunta é respondida por uma ou mais métricas (Metrics). O Quadro 12 define o objetivo de medição do projeto e relaciona as perguntas às métricas. As métricas são detalhadas nos Quadros 13 a 17: conclusão das issues planejadas (Quadro 13), proporção de defeitos (Quadro 14), saldo de débito técnico (Quadro 15), cobertura dos dados (Quadro 16) e tempo de resposta da consulta (Quadro 17). As duas últimas são métricas de negócio, ligadas à função do produto de entregar dados de IDHM completos e rápidos.
 
-**Tabela 14 — Objetivo de medição 1: andamento da Sprint (GQM).**
+**Quadro 12 — Objetivo de medição (Goal) e estrutura GQM.**
 
 | Atributo | Descrição |
 |---|---|
-| Objeto | Desenvolvimento do Brasil Hub (sprint) |
-| Propósito | Acompanhar o avanço do projeto |
-| Foco | Cumprir a proposta da sprint |
-| Ponto de vista | Scrum master |
-| Ambiente | Brasil Hub |
+| Analisar | o projeto de software |
+| Com o propósito de | controlar |
+| Com respeito ao | seu andamento, à qualidade técnica das entregas e à qualidade dos dados apresentados |
+| Sob o ponto de vista da | equipe do projeto |
+| No contexto do | Brasil Hub |
+| Perguntas (Q) e métricas (M) | Q1: A equipe está concluindo o que foi planejado na Sprint? M1: conclusão das issues planejadas (Quadro 13). Q2: Qual a qualidade técnica das entregas? M2: proporção de defeitos (Quadro 14); M3: saldo de débito técnico (Quadro 15). Q3: Os dados apresentados estão completos e consistentes? M4: cobertura dos dados (Quadro 16). Q4: A consulta responde no tempo esperado? M5: tempo de resposta da consulta (Quadro 17). |
 
-*Fonte: Elaborado por Felipe.*
+*Fonte: Autoria própria (2026).*
 
-### Tabela 15 — Métrica 1: conclusão das issues planejadas
+**Quadro 13 — Métrica 1: conclusão das issues planejadas.**
 
 **Q1:** A equipe está concluindo o que foi planejado na sprint?
 
@@ -29,23 +30,11 @@ O acompanhamento das métricas será feito utilizando a estrutura Goal-Question-
 | Análise | Comparar o realizado com o planejado no gráfico de burndown ao final de cada sprint. |
 | Responsável/Frequência/Fonte | Scrum master, ao final de cada sprint, GitHub Projects (Kanban). |
 
-*Fonte: Elaborado por Paulo.*
+*Fonte: Autoria própria (2026).*
 
-**Tabela 16 — Objetivo de Medição 2: Qualidade técnica das entregas.**
+**Quadro 14 — Métrica 2: proporção de defeitos.**
 
-| Atributo | Descrição |
-|---|---|
-| Objeto | Desenvolvimento do Brasil Hub (sprint) |
-| Propósito | Avaliar a qualidade das entregas, para evitar retrabalho e acúmulo de problemas |
-| Foco | Defeitos identificados e débito técnico acumulado nas entregas |
-| Ponto de vista | Equipe de desenvolvimento |
-| Ambiente | Brasil Hub |
-
-*Fonte: Elaborado por Paulo.*
-
-### Tabela 17 — Métrica 2: proporção de defeitos
-
-**Q2:** Qual a proporção de defeitos em relação às entregas de cada sprint?
+**Q2:** Qual a qualidade técnica das entregas?
 
 | Atributo | Descrição |
 |---|---|
@@ -56,11 +45,11 @@ O acompanhamento das métricas será feito utilizando a estrutura Goal-Question-
 | Análise | Comparar a densidade de defeitos entre sprints ao longo do projeto; tendência de queda indica melhoria na qualidade, enquanto picos apontam sprints com entregas mais instáveis. Pode-se cruzar com a taxa de conclusão (M1); sprints com alta taxa de conclusão e alta densidade de defeitos sugerem entregas apressadas. |
 | Responsável/Frequência/Fonte | Equipe de desenvolvimento; ao final de cada sprint; GitHub Projects, a partir das issues com label `bug`. |
 
-*Fonte: Elaborado por Paulo Eduardo.*
+*Fonte: Autoria própria (2026).*
 
-### Tabela 18 — Métrica 3: débito técnico
+**Quadro 15 — Métrica 3: saldo de débito técnico.**
 
-**Q3:** O débito técnico diminuiu, se manteve ou aumentou a cada sprint?
+**Q2:** Qual a qualidade técnica das entregas?
 
 | Atributo | Descrição |
 |---|---|
@@ -71,4 +60,34 @@ O acompanhamento das métricas será feito utilizando a estrutura Goal-Question-
 | Análise | Comparar o saldo sprint a sprint; crescimento constante indica necessidade de priorizar refatoração na sprint seguinte. Pode-se cruzar com a taxa de conclusão (M1) — alta taxa de conclusão acompanhada de débito crescente sugere que o time está "empurrando" problemas para depois. |
 | Responsável/Frequência/Fonte | Equipe de desenvolvimento (quem identifica e registra o débito técnico como issue); ao final de cada sprint; GitHub Projects, a partir das issues com label `tech-debt`. |
 
-*Fonte: Elaborado por Paulo Eduardo.*
+*Fonte: Autoria própria (2026).*
+
+**Quadro 16 — Métrica 4: cobertura dos dados.**
+
+**Q3:** Os dados apresentados estão completos e consistentes?
+
+| Atributo | Descrição |
+|---|---|
+| Definição | Proporção de registros de IDHM (UF, ano e índice) carregados e aprovados na validação em relação ao total esperado. |
+| Cálculo | (Registros válidos no PostgreSQL / registros esperados) x 100. O total esperado é 27 UFs x 16 anos x 4 índices (geral, longevidade, educação e renda) = 1.728 registros. |
+| Escala | Variação de 0-100% |
+| Valor esperado | 100% |
+| Análise | Conferir a cada carga de dados. Valor abaixo de 100% indica UF, ano ou índice faltante, que deve virar uma issue de correção do tratamento dos dados. |
+| Responsável/Frequência/Fonte | Desenvolvedores de back-end e infraestrutura (dados); a cada carga de dados e ao final de cada sprint; script de validação do tratamento e banco PostgreSQL. |
+
+*Fonte: Autoria própria (2026).*
+
+**Quadro 17 — Métrica 5: tempo de resposta da consulta.**
+
+**Q4:** A consulta com filtros responde no tempo esperado?
+
+| Atributo | Descrição |
+|---|---|
+| Definição | Tempo que a API leva para responder a uma requisição de filtro por estado e por dimensão do IDH (requisito B-05). |
+| Cálculo | Tempo, em segundos, entre o envio da requisição e o recebimento da resposta completa, medido sobre o conjunto de teste definido e em condições iguais. |
+| Escala | Segundos (valor contínuo) |
+| Valor esperado | ≤ 3 segundos |
+| Análise | Comparar as medições entre as sprints sobre a mesma base de teste; aumento indica necessidade de otimizar consultas ou índices do banco. |
+| Responsável/Frequência/Fonte | Desenvolvedores de back-end; a cada sprint a partir da Sprint 3; caso de teste TC-06 (Quadro 18). |
+
+*Fonte: Autoria própria (2026).*
