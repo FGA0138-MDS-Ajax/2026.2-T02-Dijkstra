@@ -8,6 +8,16 @@ A plataforma busca tornar esses dados mais acessíveis por meio de uma interface
 
 ---
 
+## Acesso rápido: como testar a aplicação
+
+| Forma de acesso | Como testar | Link / Atalho |
+| :--- | :--- | :--- |
+| **Online (Vercel — sem instalação)** | Acesse a aplicação hospedada em nuvem (Front-end + API FastAPI + PostgreSQL no Supabase) diretamente pelo navegador. | **[Abrir Brasil Hub Online ↗](https://brasil-hub-mu.vercel.app)** |
+| **Localmente (Docker Compose)** | Execute o ambiente completo na sua máquina (PostgreSQL + Back-end + Front-end) seguindo o passo a passo abaixo. | **[Ir para o guia de execução local ↓](#como-executar-o-projeto-em-qualquer-computador)** |
+| **Documentação (GitHub Pages)** | Consulte Documento de Visão, Arquitetura, Sprints e Casos de Teste. | **[Abrir Documentação ↗](https://fga0138-mds-ajax.github.io/2026.2-T02-Dijkstra/)** |
+
+---
+
 ## Sobre o projeto
 
 O acesso a informações socioeconômicas é importante para compreender as diferenças entre as regiões brasileiras e apoiar análises sobre as condições de vida da população.
@@ -30,9 +40,12 @@ O projeto é desenvolvido na disciplina de **Métodos de Desenvolvimento de Soft
 
 ### Visitantes (Acesso público)
 
-- **Mapa interativo do Brasil:** exploração visual dos indicadores por unidade da Federação via Leaflet.
+- **Mapa interativo do Brasil:** exploração visual dos indicadores por unidade da Federação via Leaflet com zoom automático no estado filtrado.
 - **Filtros dinâmicos:** seleção por Estado e Dimensão do IDH (Renda, Educação, Longevidade e Geral).
 - **Painel informativo:** consulta dos valores detalhados, período de referência e fonte do dado ao selecionar uma UF.
+- **Evolução histórica e gráficos (`B-07` e `B-10`):** linha do tempo da série histórica (1991–2024), gráfico de barras e tabela acessível por ano de referência.
+- **Comparação entre estados (`B-06`):** comparação lado a lado entre duas UFs em anos comuns com destaque para o maior valor de cada dimensão.
+- **Exportação de dados (`B-11`):** painel para exportar os indicadores filtrados em arquivo CSV.
 - **Acessibilidade completa:** controles de ajuste de tamanho de fonte (`A+`/`A-`), modo escuro e alto contraste integrados à barra de navegação.
 - **Responsividade:** interface adaptada para navegação em computadores, tablets e smartphones.
 
@@ -54,14 +67,33 @@ A aplicação utiliza arquitetura em camadas desacopladas para separar interface
 | **Visualização geográfica** | Leaflet | Renderização vetorial e interação com o mapa coroplético |
 | **Back-end / API** | Python 3.12 e FastAPI | Endpoints RESTful, validação de contratos e regras de negócio |
 | **Tratamento de dados** | Pandas | Leitura, padronização, limpeza e ingestão de planilhas CSV |
-| **Banco de dados** | PostgreSQL 17 | Persistência relacional de indicadores e credenciais |
+| **Banco de dados** | PostgreSQL 17 (local e Supabase) | Persistência relacional de indicadores e credenciais |
+| **Deploy em nuvem** | Vercel | Hospedagem do front-end estático e da API FastAPI em modo serverless |
 | **Conteinerização** | Docker e Docker Compose | Padronização e isolamento do ambiente de execução local e de CI |
-| **Testes automatizados** | Pytest | Testes unitários, de integração e de desempenho da API |
+| **Testes automatizados** | Pytest e Playwright | Testes unitários, de integração e de desempenho da API (Pytest) e testes de front-end no navegador (Playwright) |
 | **Documentação** | MkDocs Material | Centralização dos documentos de visão, arquitetura e acompanhamento |
 
 ---
 
 ## Como executar o projeto em qualquer computador
+
+Você pode testar o **Brasil Hub** de duas maneiras: **diretamente pelo link em nuvem (sem instalar nada)** ou **localmente na sua máquina com Docker Compose**.
+
+### Opção 1: Testar online pelo link (Vercel)
+
+A versão em produção está disponível com a base oficial já populada (1.728 registros):
+
+| Interface / Serviço | Endereço online | Descrição |
+| :--- | :--- | :--- |
+| **Página Inicial** | [https://brasil-hub-mu.vercel.app](https://brasil-hub-mu.vercel.app) | Visão geral da plataforma |
+| **Mapa Interativo** | [https://brasil-hub-mu.vercel.app/mapa.html](https://brasil-hub-mu.vercel.app/mapa.html) | Mapa coroplético com filtros por UF e dimensão do IDHM |
+| **Sobre o Projeto** | [https://brasil-hub-mu.vercel.app/sobre.html](https://brasil-hub-mu.vercel.app/sobre.html) | Metodologia, dimensões do IDHM e equipe |
+| **Área do Administrador** | [https://brasil-hub-mu.vercel.app/area-adm.html](https://brasil-hub-mu.vercel.app/area-adm.html) | Tela de login restrito para upload de novos CSVs |
+| **Status da API (Health)** | [https://brasil-hub-mu.vercel.app/health](https://brasil-hub-mu.vercel.app/health) | Verificação de saúde da API FastAPI em produção |
+
+---
+
+### Opção 2: Testar localmente via Docker Compose
 
 O projeto foi totalmente configurado para rodar de forma padronizada via **Docker Compose**, tanto no **Linux/macOS** quanto no **Windows**, sem necessidade de instalar Python ou PostgreSQL diretamente no sistema operacional do host.
 
@@ -134,6 +166,7 @@ docker compose exec backend python -m scripts.seed_admin
 | :--- | :--- | :--- |
 | **Página Inicial** | [http://localhost:3000/index.html](http://localhost:3000/index.html) | Visão geral da plataforma |
 | **Mapa Interativo** | [http://localhost:3000/mapa.html](http://localhost:3000/mapa.html) | Mapa com filtros e dados socioeconômicos |
+| **Sobre o Projeto** | [http://localhost:3000/sobre.html](http://localhost:3000/sobre.html) | Metodologia, dimensões do IDHM e equipe |
 | **Área do Administrador** | [http://localhost:3000/area-adm.html](http://localhost:3000/area-adm.html) | Tela de login restrito |
 | **Painel de Upload** | [http://localhost:3000/painel-adm.html](http://localhost:3000/painel-adm.html) | Envio de novas planilhas CSV pelo admin |
 | **Documentação da API (Swagger)** | [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) | Especificação interativa OpenAPI/Swagger |
@@ -165,7 +198,7 @@ docker compose down
 
 ## Testes e qualidade de software
 
-A suíte conta com **116 testes automatizados** no Pytest, cobrindo processamento de CSV, integridade relacional, autenticação segura, validações da API e verificação de tempo de resposta.
+A suíte conta com **159 testes automatizados** no Pytest, cobrindo processamento de CSV, integridade relacional, autenticação segura, validações da API, comparação de estados, série histórica e verificação de tempo de resposta.
 
 Os testes de integração são executados automaticamente a cada Pull Request no **GitHub Actions**, subindo uma instância isolada de PostgreSQL 17 em ambiente de CI.
 
@@ -181,12 +214,64 @@ python -m pytest -q
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
+### Testes de front-end (Playwright)
+
+A suíte de front-end conta com **142 execuções aprovadas** (além de 5 casos condicionais pulados por padrão) nos navegadores **Chromium**, **Firefox** e **WebKit**, validando filtros, mapa interativo, comparação entre estados, linha do tempo, valores oficiais, área administrativa, acessibilidade e responsividade em `tests/test_front/`.
+
+| Caso | O que valida | Arquivo |
+| :--- | :--- | :--- |
+| CT-FE-01 | Carregamento das páginas sem erros de console | `index.spec.js`, `mapa.spec.js` |
+| CT-FE-02 e 03 | Filtros por estado e por dimensão do IDH | `mapa.spec.js` |
+| CT-FE-04 | Valores exibidos iguais aos CSVs oficiais de `data/raw` | `valores-oficiais.spec.js` |
+| CT-FE-05 e 06 | Comparação entre estados e mapa interativo (Leaflet) | `mapa.spec.js` |
+| CT-FE-07 | Mensagens de erro e de estado vazio (API simulada) | `erros.spec.js` |
+| CT-FE-08 e 09 | Login e upload de CSV da área administrativa | `area-adm.spec.js` |
+| CT-FE-10 e 11 | Acessibilidade (axe-core e teclado) e responsividade | `acessibilidade.spec.js` |
+
+> Os testes de erro e de upload simulam a API com `route.fulfill`, então **nenhum teste altera o banco de dados**.
+
+**Pré-requisitos:** Node.js (versão LTS) e a aplicação rodando com os dados oficiais (Passos 3 e 4 acima).
+
+```bash
+# 1. Instalar as dependências e os navegadores (apenas na primeira vez)
+npm install
+npx playwright install
+
+# 2. Rodar todos os testes
+npx playwright test
+
+# 3. Abrir o relatório no navegador
+npx playwright show-report
+```
+
+**Comandos úteis:**
+
+```bash
+# Rodar só em um navegador (mais rápido)
+npx playwright test --project=chromium
+
+# Rodar um arquivo específico
+npx playwright test mapa.spec.js
+
+# Modo visual, com o navegador abrindo e clicando
+npx playwright test --ui
+
+# Incluir o teste de login com sucesso (usa as credenciais do seu .env)
+ADMIN_USUARIO=admin ADMIN_SENHA=sua-senha npx playwright test area-adm
+
+# Alternativa em Linux (Ubuntu/Debian) usando a imagem oficial Docker do Playwright
+sudo docker run --rm --network host -v $(pwd):/work -w /work mcr.microsoft.com/playwright:v1.65.1-noble npx playwright test
+```
+
+> Sem `ADMIN_USUARIO` e `ADMIN_SENHA`, o teste de login com sucesso aparece como **pulado** no relatório. Os testes de teclado também são pulados no WebKit, porque o Safari não navega por formulários com Tab por padrão.
+
 ---
 
 ## Organização do repositório
 
 ```text
 brasil-hub/
+├── api/                # Entrypoint serverless da API FastAPI na Vercel
 ├── src/
 │   ├── frontend/       # Interface web (HTML5, CSS3, JavaScript modular)
 │   ├── api/            # Endpoints FastAPI e schemas de validação
@@ -194,14 +279,18 @@ brasil-hub/
 │   ├── auth/           # Autenticação e hash de senhas (bcrypt)
 │   ├── data/           # Scripts de tratamento e ingestão de CSV (Pandas)
 │   └── database/       # Conexão e repositórios relacionais (PostgreSQL)
-├── tests/              # Suíte de testes automatizados com Pytest
+├── tests/              # Testes automatizados (Pytest)
+│   └── test_front/     # Testes de front-end (Playwright) e page objects
 ├── data/raw/           # Planilhas CSV brutas de indicadores socioeconômicos
 ├── docs/               # Documentação técnica e acompanhamento (MkDocs)
 ├── scripts/            # Scripts utilitários de suporte e carga
 ├── compose.yaml        # Orquestração de containers com Docker Compose
 ├── Dockerfile          # Imagem de produção do serviço de back-end
+├── vercel.json         # Roteamento do front-end estático e API na Vercel
 ├── requirements.txt    # Dependências de bibliotecas Python
 ├── mkdocs.yml          # Configuração do gerador de documentação
+├── playwright.config.js # Configuração dos testes de front-end
+├── package.json        # Dependências de testes de front-end (Node.js)
 └── README.md           # Apresentação do projeto
 ```
 
