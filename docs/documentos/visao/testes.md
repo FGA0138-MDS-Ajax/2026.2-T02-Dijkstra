@@ -155,9 +155,21 @@ tests/test_funcionalidade_api.py::test_integracao_contrato_dados_para_tabela_e_g
 - **Objetivo:** Verificar a associação entre indicador, valor e UF, incluindo legenda.
 - **Pré-condição:** Mapa Leaflet disponível; camada geográfica e fixture com códigos de UF e valores conhecidos; legenda/escala definidas.
 - **Resultado esperado:** Cada valor aparece na UF correta e corresponde à faixa indicada na legenda. A seleção ou tooltip mostra indicador, período e unidade previstos. Rejeitar se valor/UF/legenda estiverem incorretos ou se informação essencial estiver ausente.
-- **Resultado realizado:** Não executado
+- **Resultado realizado:** Aprovado. O mapa exibe cada UF com a cor da faixa correspondente na legenda, e o popup mostra o nome da UF, o ano e os valores das quatro dimensões. Os valores do Distrito Federal conferem com os CSVs: 2024 (geral 0,866; educação 0,851; longevidade 0,913; renda 0,837), 2010 (0,824; 0,742; 0,873; 0,863) e 1991 (0,616; 0,419; 0,731; 0,762). O DF aparece em “Muito alto” em 2024 e 2010 (≥ 0,800) e em “Médio” em 1991 (0,616). Ao trocar o ano, as cores do mapa e os valores do popup mudam de forma coerente: em 1991 o mapa fica quase todo em “Muito baixo”, e em 2024 quase todo em “Alto” e “Muito alto”. O filtro de dimensão “renda” mostra apenas esse indicador no popup (DF 2024 = 0,837).
 - **Reparo:** Nenhum
-- **Ciclo:** 0
+- **Ciclo:** 1
+- **Data:** 18/11/2026
+- **Versão/Commit:** `1846655`
+- **Ambiente:** Local (WSL + Docker Compose, nginx em :3000), Chrome e Edge
+- **Responsável:** Lucas
+- **Dados utilizados:** fixture TESTE (seed 42; IDHM; 27 UFs; 1991, 2010 e 2024)
+- **Evidências visuais:**
+
+| Cenário | Captura | Cenário | Captura |
+|---|---|---|---|
+| **Mapa Geral (1991)** | ![Mapa Geral 1991](../../assets/testes/sistema/TC-03_mapa_geral_1991.png) | **Mapa Geral (2010)** | ![Mapa Geral 2010](../../assets/testes/sistema/TC-03_mapa_geral_2010.png) |
+| **Mapa Geral (2024)** | ![Mapa Geral 2024](../../assets/testes/sistema/TC-03_mapa_geral_2024.png) | **Filtro Renda** | ![Filtro Renda](../../assets/testes/sistema/TC-03_mapa_renda.png) |
+
 
 ### TC-04 — Usar as opções de acessibilidade
 
@@ -166,9 +178,22 @@ tests/test_funcionalidade_api.py::test_integracao_contrato_dados_para_tabela_e_g
 - **Objetivo:** Verificar tamanho de fonte, modo noturno e alto contraste previstos no requisito.
 - **Pré-condição:** Opções implementadas; versão de homologação disponível; checklist simples de verificação aprovado pelo grupo.
 - **Resultado esperado:** Cada opção altera a apresentação conforme sua função sem ocultar filtros, mapa, legenda ou valores. Controles essenciais permanecem localizáveis e utilizáveis. Rejeitar se um recurso não funcionar ou tornar informação/controle essencial ilegível ou inacessível.
-- **Resultado realizado:** Não executado
+- **Resultado realizado:** Aprovado. O tamanho da fonte tem três níveis (padrão, grande e extra grande): o botão A− fica desabilitado no padrão e o A+ no nível máximo, e o cabeçalho, o mapa, o popup e a legenda continuam visíveis e legíveis nos três. O modo noturno aplica fundo escuro, e o popup, os seletores e a legenda continuam legíveis. O alto contraste aplica fundo preto com texto amarelo/branco e links sublinhados, e o popup e a legenda permanecem legíveis. Na navegação por teclado, o foco aparece com contorno laranja visível no botão do tema. Em nenhuma opção filtros, mapa, legenda ou valores ficaram ocultos.
 - **Reparo:** Nenhum
-- **Ciclo:** 0
+- **Ciclo:** 1
+- **Data:** 18/11/2026
+- **Versão/Commit:** `1846655`
+- **Ambiente:** Local (WSL + Docker Compose, nginx em :3000), Chrome e Edge
+- **Responsável:** Lucas
+- **Dados utilizados:** fixture TESTE (seed 42; IDHM; 27 UFs; 1991, 2010 e 2024)
+- **Evidências visuais:**
+
+| Cenário | Captura | Cenário | Captura |
+|---|---|---|---|
+| **Fonte Padrão** | ![Fonte Padrão](../../assets/testes/sistema/TC-04_fonte_padrao.png) | **Fonte Grande** | ![Fonte Grande](../../assets/testes/sistema/TC-04_fonte_grande.png) |
+| **Fonte Extra Grande** | ![Fonte Extra Grande](../../assets/testes/sistema/TC-04_fonte_extra_grande.png) | **Modo Noturno** | ![Modo Noturno](../../assets/testes/sistema/TC-04_modo_noturno.png) |
+| **Alto Contraste** | ![Alto Contraste](../../assets/testes/sistema/TC-04_contraste.png) | **Foco por Teclado** | ![Foco por Teclado](../../assets/testes/sistema/TC-04_foco_teclado.png) |
+
 
 ### TC-05 — Permitir upload de arquivo CSV somente ao administrador
 
@@ -177,9 +202,21 @@ tests/test_funcionalidade_api.py::test_integracao_contrato_dados_para_tabela_e_g
 - **Objetivo:** Verificar autenticação, autorização e upload de arquivo válido.
 - **Pré-condição:** Arquivos CSV válido e inválido preparados.
 - **Resultado esperado:** Administrador autenticado envia CSV válido e a base é atualizada com os registros corretos. Visitante não acessa a função. Arquivo inválido é rejeitado com mensagem clara.
-- **Resultado realizado:** Não executado
+- **Resultado realizado:** Aprovado. O administrador autenticado acessa o painel e envia o idhm_geral_uf.csv modificado (Acre 2024 alterado de 0,754 para 0,999); o painel exibe “Dados atualizados” e “atualização concluída”. Em seguida o mapa passa a mostrar o Acre 2024 com idhm_geral = 0,999, o que confirma a gravação na base. O arquivo inválido (invalido_colunas.csv) é rejeitado com a mensagem definida.
 - **Reparo:** Nenhum
-- **Ciclo:** 0
+- **Ciclo:** 1
+- **Data:** 18/11/2026
+- **Versão/Commit:** `1846655`
+- **Ambiente:** Local (WSL + Docker Compose, nginx em :3000), Chrome e Edge
+- **Responsável:** Lucas
+- **Dados utilizados:** fixture TESTE (seed 42; IDHM; 27 UFs; 1991, 2010 e 2024)
+- **Evidências visuais:**
+
+| Cenário | Captura | Cenário | Captura |
+|---|---|---|---|
+| **Login Administrativo** | ![Login Admin](../../assets/testes/sistema/TC-05_login_admin.png) | **Upload Válido** | ![Upload Válido](../../assets/testes/sistema/TC-05_upload_valido.png) |
+| **Base Atualizada** | ![Base Atualizada](../../assets/testes/sistema/TC-05_base_valida.png) | **Upload Inválido Rejeitado** | ![Upload Inválido](../../assets/testes/sistema/TC-05_upload_invalido.png) |
+
 
 ### TC-06 — Responder à consulta de filtro em até 3 segundos
 
@@ -239,9 +276,24 @@ tests/test_funcionalidade_api.py::test_b05_parametros_invalidos_retornam_422_sem
 - **Objetivo:** Verificar Chrome, Firefox e Edge a partir de 360 px.
 - **Pré-condição:** Versão de homologação publicada; Chrome, Firefox e Edge disponíveis; viewport de 360 px e uma largura maior definidos.
 - **Resultado esperado:** Em cada navegador e largura, mapa, filtros, textos e controles não ficam sobrepostos ou cortados; funções MUST permanecem utilizáveis. Rejeitar se conteúdo/controle essencial ficar inacessível ou quebrado.
-- **Resultado realizado:** Não executado
-- **Reparo:** Nenhum
-- **Ciclo:** 0
+- **Resultado realizado:**
+- - Ciclo 1 – Reprovado. Em 360 px, no Chrome e no Edge (nos temas claro, escuro e alto contraste), o cabeçalho fixo ocupa cerca de 38% da altura da tela, cobre o topo do popup do estado, o botão "Limpar Comparação" fica atrás dele e o rótulo "São Paulo" é cortado na borda direita. Esperado: nada sobreposto ou cortado. (`18/11/2026`, commit `1846655`, Local WSL + Docker Compose, responsável: Felipe)
+- - Ciclo 2 – Aprovado. Retestado em `360×800` no Chromium e no Firefox (rotas `/mapa.html` e `/sobre.html`), além da suíte automatizada completa em `375px` e `1280px` no Chromium, Firefox e WebKit (`142 passed, 5 skipped, 0 failed` em `npx playwright test`). O cabeçalho passou a se comportar com `position: static` no mobile, eliminando qualquer sobreposição sobre o popup/controles, e todas as medições resultaram em `scrollWidth = 360` (`<= clientWidth = 360`), sem cortes nem rolagem horizontal.
+- **Reparo:**
+- - Correção aplicada no PR #99 (commit `0df3556` — ajuste do cabeçalho fixo e margem no mobile) e no PR #105 (commit `46304b3` — correção de largura e overflow em `.sobre-container` e `.sobre-hero` para `<= 375px`, com validação via `tests/test_front/acessibilidade.spec.js`).
+- **Ciclo:** 2
+- **Data:** 29/11/2026
+- **Versão/Commit:** `09e0b82` (produção Vercel) / `46304b3` (PR #105)
+- **Ambiente:** Produção Vercel (`https://brasil-hub-mu.vercel.app`) em Chromium e Firefox (`360×800`) + suíte Playwright local (`Chromium`, `Firefox`, `WebKit`)
+- **Responsável:** Felipe (Ciclo 1) e Josef (Ciclo 2)
+- **Evidências visuais:**
+
+| Ciclo / Navegador | Captura |
+|---|---|
+| **Ciclo 1 — Reprovado (Chrome 360px)** | ![TC-07 Ciclo 1 Chrome 360px](../../assets/testes/sistema/TC-07_chrome_360px.png) |
+| **Ciclo 1 — Reprovado (Edge 360px)** | ![TC-07 Ciclo 1 Edge 360px](../../assets/testes/sistema/TC-07_edge_360px.png) |
+| **Ciclo 2 — Aprovado (360×800 pós-correção)** | ![TC-07 Ciclo 2 360px Aprovado](../../assets/testes/sistema/TC-07_ciclo2_360px.png) |
+
 
 ### TC-08 — Proteger a senha administrativa armazenada
 
@@ -395,9 +447,18 @@ tests/test_funcionalidade_api.py::test_senha_administrativa_nao_fica_legivel_no_
 - **Objetivo:** Verificar se os indicadores comparados são referentes à mesma medida e período.
 - **Pré-condição:** Recurso implementado; duas UFs com registros conhecidos e compatíveis na fixture.
 - **Resultado esperado:** Os valores apresentados para as duas UFs correspondem à fixture. Unidade e período são indicados; combinações incompatíveis são bloqueadas ou claramente sinalizadas. Rejeitar se valores forem trocados ou comparados sem contexto.
-- **Resultado realizado:** Não executado
+- **Resultado realizado:** Aprovado. DF × BA em 2021 exibe unidade (índice) e período (2021) para as duas UFs, e os valores conferem com a fixture no banco: DF 0,813 / 0,789 / 0,773 / 0,902 e BA 0,699 / 0,666 / 0,640 / 0,766 (geral / renda / educação / longevidade).
 - **Reparo:** Nenhum
-- **Ciclo:** 0
+- **Ciclo:** 1
+- **Data:** 18/11/2026
+- **Versão/Commit:** `1846655`
+- **Ambiente:** Local (WSL + Docker Compose, nginx em :3000), Chrome
+- **Responsável:** Felipe
+- **Dados utilizados:** fixture TESTE, DF e BA em 2021, quatro dimensões do IDHM
+- **Evidência visual:**
+
+![Comparação DF e BA em 2021](../../assets/testes/sistema/TC-09_chrome_DF-BA_2021.png)
+
 
 ### TC-10 — Manter gráficos e tabela coerentes com os filtros
 
@@ -406,9 +467,22 @@ tests/test_funcionalidade_api.py::test_senha_administrativa_nao_fica_legivel_no_
 - **Objetivo:** Verificar a consistência entre as visualizações após a aplicação dos filtros.
 - **Pré-condição:** Gráficos e tabela implementados; fixture com valores conhecidos; filtro aplicado.
 - **Resultado esperado:** Valores, rótulos e unidades do gráfico e da tabela correspondem à mesma seleção e à fixture. Ausência não aparece como zero. Rejeitar se as visualizações divergirem.
-- **Resultado realizado:** Não executado
+- **Resultado realizado:** Aprovado. Gráfico e tabela mostram os mesmos valores, rótulos e unidades para a mesma seleção: DF 2021 (geral 0,813) e DF 1991 conferem com o banco, a Bahia 2021 também, e RR 1991 renda aparece como "sem dado", e não como zero.
 - **Reparo:** Nenhum
-- **Ciclo:** 0
+- **Ciclo:** 1
+- **Data:** 18/11/2026
+- **Versão/Commit:** `1846655`
+- **Ambiente:** Local (WSL + Docker Compose, nginx em :3000), Chrome
+- **Responsável:** Felipe
+- **Dados utilizados:** fixture TESTE (RR/1991/renda nulo de propósito)
+- **Evidências visuais:**
+
+| Cenário | Captura |
+|---|---|
+| **DF (2021) — Gráfico e Tabela** | ![DF 2021](../../assets/testes/sistema/TC-10_chrome_DF_2021.png) |
+| **Bahia (2021) — Valores Corretos** | ![Bahia 2021](../../assets/testes/sistema/TC-10_Bahia_2021_corretos.png) |
+| **RR (1991) — Sem Dados Preservado** | ![RR 1991 Sem Dados](../../assets/testes/sistema/TC-10_chrome_RR_1991_sem-dados.png) |
+
 
 ### TC-11 — Apresentar evolução temporal em ordem correta
 
@@ -417,9 +491,18 @@ tests/test_funcionalidade_api.py::test_senha_administrativa_nao_fica_legivel_no_
 - **Objetivo:** Verificar a apresentação cronológica dos períodos e seus valores.
 - **Pré-condição:** Recurso implementado; fixture com pelo menos três períodos disponíveis para o mesmo indicador e UF.
 - **Resultado esperado:** Períodos aparecem em ordem cronológica e os valores coincidem com a fixture. Períodos sem dado não são representados como zero. Rejeitar se período/valor estiver incorreto ou ausência for ocultada.
-- **Resultado realizado:** Não executado
+- **Resultado realizado:** Aprovado. Na seção **Evolução e Indicadores** de `/mapa.html`, ao selecionar Amazonas (`AM`) e `IDHM Longevidade`, a interface exibiu o status `"Exibindo a evolução de IDHM Longevidade em AM, de 1991 a 2024."`, título `"IDHM Longevidade, Amazonas (AM), em índice"` e o gráfico SVG com os 16 períodos históricos ordenados cronologicamente de 1991 a 2024. Complementado pelos testes automatizados E2E (`tests/test_front/mapa.spec.js` e `tests/test_front/erros.spec.js`, aprovados em Chromium, Firefox e WebKit) e pelos testes unitários/API de preservação de nulos (`tests/test_indicador_service.py::test_consultar_historico_*`).
 - **Reparo:** Nenhum
-- **Ciclo:** 0
+- **Ciclo:** 1
+- **Data:** 29/11/2026
+- **Versão/Commit:** `09e0b82` (produção Vercel) / `46304b3` (suíte Playwright)
+- **Ambiente:** Produção Vercel (`https://brasil-hub-mu.vercel.app`) com PostgreSQL (Supabase) + Playwright E2E (`Chromium`, `Firefox`, `WebKit`)
+- **Responsável:** Josef
+- **Dados utilizados:** Base oficial (1.728 registros), seleção `AM` + `longevidade` (1991 a 2024)
+- **Evidência visual:**
+
+![Linha do Tempo AM Longevidade 1991 a 2024](../../assets/testes/sistema/TC-11_linha_tempo_AM_longevidade.png)
+
 
 ### TC-12 — Exportar os dados selecionados
 
@@ -428,8 +511,24 @@ tests/test_funcionalidade_api.py::test_senha_administrativa_nao_fica_legivel_no_
 - **Objetivo:** Verificar se o arquivo contém o mesmo conjunto filtrado que a tela.
 - **Pré-condição:** Exportação implementada; consulta filtrada com valores e metadados conhecidos; formato definido.
 - **Resultado esperado:** Arquivo é válido no formato anunciado e contém somente os registros filtrados, com campos definidos pelo produto (indicador, localidade, período, unidade e fonte). Conteúdo coincide com a tela/fixture. Rejeitar se registros ou valores divergirem.
-- **Resultado realizado:** Não executado
+- **Resultado realizado:** Aprovado. Ao abrir o modal **Exportar dados em CSV** (`#btn-exportar-csv`), marcar o estado `DF` e o período `2024` (todas as dimensões), o resumo indicou `"4 registros serão exportados."` e o download gerou o arquivo `brasil-hub_df_2024.csv` em UTF-8 (delimitador `;`). Os 4 registros exportados coincidiram exatamente com a tabela exibida na tela para DF/2024 (`0,866`, `0,851`, `0,913`, `0,837`, unidade `índice` e fonte `IPEA`):
+```csv
+Estados/UF;Indicador;Dimensão;Período;Valor;Unidade;Fonte
+DF;IDHM;idhm_geral;2024;0.866;índice;IPEA
+DF;IDHM;educacao;2024;0.851;índice;IPEA
+DF;IDHM;longevidade;2024;0.913;índice;IPEA
+DF;IDHM;renda;2024;0.837;índice;IPEA
+```
 - **Reparo:** Nenhum
-- **Ciclo:** 0
+- **Ciclo:** 1
+- **Data:** 29/11/2026
+- **Versão/Commit:** `09e0b82` (produção Vercel)
+- **Ambiente:** Produção Vercel (`https://brasil-hub-mu.vercel.app`) em Chromium (`1280×800`) com PostgreSQL (Supabase)
+- **Responsável:** Josef
+- **Dados utilizados:** Base oficial (1.728 registros), recorte `DF` no período `2024` (4 dimensões)
+- **Evidência visual:**
+
+![Painel de Exportação CSV DF 2024](../../assets/testes/sistema/TC-12_painel_exportar_csv.png)
+
 
 *Fonte: Autoria própria (2026).*
