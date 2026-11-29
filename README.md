@@ -40,9 +40,12 @@ O projeto é desenvolvido na disciplina de **Métodos de Desenvolvimento de Soft
 
 ### Visitantes (Acesso público)
 
-- **Mapa interativo do Brasil:** exploração visual dos indicadores por unidade da Federação via Leaflet.
+- **Mapa interativo do Brasil:** exploração visual dos indicadores por unidade da Federação via Leaflet com zoom automático no estado filtrado.
 - **Filtros dinâmicos:** seleção por Estado e Dimensão do IDH (Renda, Educação, Longevidade e Geral).
 - **Painel informativo:** consulta dos valores detalhados, período de referência e fonte do dado ao selecionar uma UF.
+- **Evolução histórica e gráficos (`B-07` e `B-10`):** linha do tempo da série histórica (1991–2024), gráfico de barras e tabela acessível por ano de referência.
+- **Comparação entre estados (`B-06`):** comparação lado a lado entre duas UFs em anos comuns com destaque para o maior valor de cada dimensão.
+- **Exportação de dados (`B-11`):** painel para exportar os indicadores filtrados em arquivo CSV.
 - **Acessibilidade completa:** controles de ajuste de tamanho de fonte (`A+`/`A-`), modo escuro e alto contraste integrados à barra de navegação.
 - **Responsividade:** interface adaptada para navegação em computadores, tablets e smartphones.
 
@@ -64,7 +67,8 @@ A aplicação utiliza arquitetura em camadas desacopladas para separar interface
 | **Visualização geográfica** | Leaflet | Renderização vetorial e interação com o mapa coroplético |
 | **Back-end / API** | Python 3.12 e FastAPI | Endpoints RESTful, validação de contratos e regras de negócio |
 | **Tratamento de dados** | Pandas | Leitura, padronização, limpeza e ingestão de planilhas CSV |
-| **Banco de dados** | PostgreSQL 17 | Persistência relacional de indicadores e credenciais |
+| **Banco de dados** | PostgreSQL 17 (local e Supabase) | Persistência relacional de indicadores e credenciais |
+| **Deploy em nuvem** | Vercel | Hospedagem do front-end estático e da API FastAPI em modo serverless |
 | **Conteinerização** | Docker e Docker Compose | Padronização e isolamento do ambiente de execução local e de CI |
 | **Testes automatizados** | Pytest e Playwright | Testes unitários, de integração e de desempenho da API (Pytest) e testes de front-end no navegador (Playwright) |
 | **Documentação** | MkDocs Material | Centralização dos documentos de visão, arquitetura e acompanhamento |
@@ -83,6 +87,7 @@ A versão em produção está disponível com a base oficial já populada (1.728
 | :--- | :--- | :--- |
 | **Página Inicial** | [https://brasil-hub-mu.vercel.app](https://brasil-hub-mu.vercel.app) | Visão geral da plataforma |
 | **Mapa Interativo** | [https://brasil-hub-mu.vercel.app/mapa.html](https://brasil-hub-mu.vercel.app/mapa.html) | Mapa coroplético com filtros por UF e dimensão do IDHM |
+| **Sobre o Projeto** | [https://brasil-hub-mu.vercel.app/sobre.html](https://brasil-hub-mu.vercel.app/sobre.html) | Metodologia, dimensões do IDHM e equipe |
 | **Área do Administrador** | [https://brasil-hub-mu.vercel.app/area-adm.html](https://brasil-hub-mu.vercel.app/area-adm.html) | Tela de login restrito para upload de novos CSVs |
 | **Status da API (Health)** | [https://brasil-hub-mu.vercel.app/health](https://brasil-hub-mu.vercel.app/health) | Verificação de saúde da API FastAPI em produção |
 
@@ -161,6 +166,7 @@ docker compose exec backend python -m scripts.seed_admin
 | :--- | :--- | :--- |
 | **Página Inicial** | [http://localhost:3000/index.html](http://localhost:3000/index.html) | Visão geral da plataforma |
 | **Mapa Interativo** | [http://localhost:3000/mapa.html](http://localhost:3000/mapa.html) | Mapa com filtros e dados socioeconômicos |
+| **Sobre o Projeto** | [http://localhost:3000/sobre.html](http://localhost:3000/sobre.html) | Metodologia, dimensões do IDHM e equipe |
 | **Área do Administrador** | [http://localhost:3000/area-adm.html](http://localhost:3000/area-adm.html) | Tela de login restrito |
 | **Painel de Upload** | [http://localhost:3000/painel-adm.html](http://localhost:3000/painel-adm.html) | Envio de novas planilhas CSV pelo admin |
 | **Documentação da API (Swagger)** | [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) | Especificação interativa OpenAPI/Swagger |
@@ -192,7 +198,7 @@ docker compose down
 
 ## Testes e qualidade de software
 
-A suíte conta com **116 testes automatizados** no Pytest, cobrindo processamento de CSV, integridade relacional, autenticação segura, validações da API e verificação de tempo de resposta.
+A suíte conta com **159 testes automatizados** no Pytest, cobrindo processamento de CSV, integridade relacional, autenticação segura, validações da API, comparação de estados, série histórica e verificação de tempo de resposta.
 
 Os testes de integração são executados automaticamente a cada Pull Request no **GitHub Actions**, subindo uma instância isolada de PostgreSQL 17 em ambiente de CI.
 
@@ -210,7 +216,7 @@ python -m pytest -q
 
 ### Testes de front-end (Playwright)
 
-A suíte de front-end valida, pelo navegador, os fluxos do usuário: filtros, mapa interativo, comparação entre estados, valores oficiais, área administrativa, acessibilidade e responsividade. Os testes rodam no **Chromium**, **Firefox** e **WebKit** e ficam em `tests/test_front/`.
+A suíte de front-end conta com **142 execuções aprovadas** (além de 5 casos condicionais pulados por padrão) nos navegadores **Chromium**, **Firefox** e **WebKit**, validando filtros, mapa interativo, comparação entre estados, linha do tempo, valores oficiais, área administrativa, acessibilidade e responsividade em `tests/test_front/`.
 
 | Caso | O que valida | Arquivo |
 | :--- | :--- | :--- |
@@ -252,6 +258,9 @@ npx playwright test --ui
 
 # Incluir o teste de login com sucesso (usa as credenciais do seu .env)
 ADMIN_USUARIO=admin ADMIN_SENHA=sua-senha npx playwright test area-adm
+
+# Alternativa em Linux (Ubuntu/Debian) usando a imagem oficial Docker do Playwright
+sudo docker run --rm --network host -v $(pwd):/work -w /work mcr.microsoft.com/playwright:v1.65.1-noble npx playwright test
 ```
 
 > Sem `ADMIN_USUARIO` e `ADMIN_SENHA`, o teste de login com sucesso aparece como **pulado** no relatório. Os testes de teclado também são pulados no WebKit, porque o Safari não navega por formulários com Tab por padrão.
@@ -262,6 +271,7 @@ ADMIN_USUARIO=admin ADMIN_SENHA=sua-senha npx playwright test area-adm
 
 ```text
 brasil-hub/
+├── api/                # Entrypoint serverless da API FastAPI na Vercel
 ├── src/
 │   ├── frontend/       # Interface web (HTML5, CSS3, JavaScript modular)
 │   ├── api/            # Endpoints FastAPI e schemas de validação
@@ -276,6 +286,7 @@ brasil-hub/
 ├── scripts/            # Scripts utilitários de suporte e carga
 ├── compose.yaml        # Orquestração de containers com Docker Compose
 ├── Dockerfile          # Imagem de produção do serviço de back-end
+├── vercel.json         # Roteamento do front-end estático e API na Vercel
 ├── requirements.txt    # Dependências de bibliotecas Python
 ├── mkdocs.yml          # Configuração do gerador de documentação
 ├── playwright.config.js # Configuração dos testes de front-end
