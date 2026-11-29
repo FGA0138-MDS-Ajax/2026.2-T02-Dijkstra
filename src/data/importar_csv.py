@@ -33,7 +33,7 @@ def importar_csvs() -> int:
 
     # Todos os arquivos são tratados antes de iniciar a gravação.
     dados = pd.concat(tabelas, ignore_index=True)
-    return repository.salvar_indicadores(dados)
+    return repository.salvar_ou_atualizar_indicadores(dados)
 
 
 if __name__ == "__main__":
