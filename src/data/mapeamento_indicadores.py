@@ -1,5 +1,10 @@
 import pandas as pd
 
+def _coluna(dados: pd.DataFrame, nome: str, padrao):
+    if nome not in dados.columns:
+        return padrao
+    serie = dados[nome].astype("object")
+    return serie.where(dados[nome].notna(), padrao)
 
 def preparar_para_persistencia(
     dados: pd.DataFrame,
