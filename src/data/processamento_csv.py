@@ -29,6 +29,8 @@ COLUNAS_OBRIGATORIAS = {"Sigla", "Código", "Estado"}
 
 ALIASES_EXPORTACAO = {
     "estados/uf": "sigla",
+    "estado" : "sigla",
+    "estados" : "sigla",
     "uf": "sigla",
     "sigla": "sigla",
     "indicador": "nome_indicador",
