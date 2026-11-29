@@ -4,63 +4,36 @@ O Brasil Hub é implantado em uma infraestrutura de computação em nuvem utiliz
 
 A camada de persistência em produção utiliza o banco de dados relacional PostgreSQL, hospedado como um serviço gerenciado em nuvem (DBaaS) independente da infraestrutura efêmera da Vercel. O Back-end em Python comunica-se diretamente com o servidor PostgreSQL via rede (TCP/IP), garantindo armazenamento durável e transacional para os dados socioeconômicos tratados e as credenciais administrativas protegidas por hash. Dessa forma, as atualizações realizadas pelo Administrador permanecem persistidas permanentemente entre as execuções serverless das Functions.
 
-Durante o ciclo de desenvolvimento, homologação e execução dos testes automatizados, o ambiente do projeto é padronizado por meio de contêineres Docker (DOCKER, 2026). O arquivo `docker-compose.yml` unifica a versão da imagem do Python e as dependências do FastAPI e do Pandas, assegurando que todos os membros da equipe e os executores do GitHub Actions trabalhem em ambiente idêntico, mitigando inconsistências decorrentes de variações de sistemas operacionais.
+Durante o ciclo de desenvolvimento e homologação, o ambiente local do projeto é padronizado por meio de contêineres Docker (DOCKER, 2026). O arquivo compose.yaml orquestra a instância local do PostgreSQL, o back-end em Python, com as dependências do FastAPI e do Pandas, e o front-end (nginx). Os testes automatizados executados no GitHub Actions não utilizam esse arquivo, mas usam as mesmas versões principais do Python (3.12) e do PostgreSQL (17), reduzindo inconsistências decorrentes de variações entre os ambientes.
 
 O fluxo de entrega contínua obedece à política de branches descrita no Documento de Visão e Projeto (GRUPO DIJKSTRA, 2026):
-1. As implementações são desenvolvidas em branches específicas de funcionalidade (`feature/`);
-2. Mediante abertura de Pull Request e aprovação por revisão de pares, os códigos são integrados à branch de integração `developer`;
-3. Ao término de cada Sprint e consolidação das entregas de valor, a branch `developer` é promovida para a branch `main`, na qual as entregas são formalizadas com a aposição de tags semânticas de release (`R1`, `R2` e `R3`), acionando o pipeline automatizado de compilação, teste e publicação contínua (*Continuous Deployment*) na Vercel e no GitHub Pages para a documentação técnica (MkDocs).
+
+1. As implementações são desenvolvidas em branches específicas de funcionalidade (*feature/*);
+2. Mediante abertura de Pull Request e aprovação por revisão de pares, os códigos são integrados à branch de integração *developer*;
+3. Ao término de cada Sprint e consolidação das entregas de valor, a branch *developer* é promovida para a branch *main*, na qual as entregas são formalizadas com tags semânticas de versão, como a v1.0.0. Os testes do back-end são executados automaticamente pelo GitHub Actions em pushes e Pull Requests para as branches main e developer. A documentação técnica (MkDocs) é publicada no GitHub Pages a cada push na branch docs, e a aplicação é hospedada na Vercel.
 
 A disposição física dos nós de computação, serviços em nuvem e canais de comunicação entre as camadas está esquematizada na **Figura 7**, que apresenta o diagrama de implantação do sistema.
-
-### Diagrama de implantação
 
 **Figura 7 — Diagrama de Implantação**
 
 ![Diagrama de Implantação](assets/implantação.png)
 
-*Fonte: Elaborado por Eduardo de Sousa (2026).*
+*Fonte: autoria própria.*
 
 ## 2.7 Restrições adicionais
 
-Além das metas e restrições apresentadas na Seção 2.4, o sistema observa restrições específicas nos domínios de segurança, integridade, usabilidade, infraestrutura e manutenibilidade:
+Além das metas e restrições apresentadas na Seção 2.4, o sistema possui restrições relacionadas à segurança, usabilidade, compatibilidade, portabilidade, manutenção e recuperação dos dados.
 
-### Segurança e Controle de Acesso (Requisito B-09)
+Quanto à segurança, a área administrativa deverá ser acessível somente após autenticação. O perfil Visitante não possuirá permissão para realizar alterações nos dados. O Administrador possuirá permissão adicional para enviar arquivos CSV e atualizar a base. As credenciais administrativas não deverão ser armazenadas em texto simples, devendo permanecer protegidas por mecanismo de hash.
 
-O acesso às funcionalidades administrativas exige autenticação com validação de tokens temporários emitidos pelo Back-end. As credenciais de acesso de administradores não devem, sob qualquer circunstância, ser trafegadas ou armazenadas em texto simples. Emprega-se obrigatoriamente a função criptográfica de derivação de chave **`bcrypt`** com adição automática de salt individual por registro, em conformidade com as recomendações de segurança da OWASP para armazenamento seguro de senhas (OWASP, 2026).
+Quanto à integridade dos dados, arquivos enviados pelo Administrador deverão passar pelas etapas de validação, tratamento e padronização antes de serem persistidos. Arquivos que não atendam ao formato esperado, como nome, colunas e identificação das Unidades da Federação, deverão ser rejeitados. Já os valores ausentes ou fora do intervalo de 0 a 1 deverão ser gravados como nulos, evitando que valores inválidos sejam utilizados pelo dashboard.
 
-A **Tabela 6** estabelece a matriz de controle de acesso baseada em perfis (RBAC — *Role-Based Access Control*), discriminando as permissões concedidas aos atores do sistema:
+Quanto à usabilidade e acessibilidade, a interface deverá disponibilizar os recursos de ajuste de tamanho de fonte, modo noturno e alto contraste definidos no requisito B-03. Esses recursos não deverão impedir o acesso às informações ou aos controles essenciais da aplicação.
 
-**Tabela 6 — Matriz de perfis e permissões do sistema**
+Quanto à compatibilidade, a aplicação deverá permanecer utilizável em telas a partir de 360 pixels de largura e nos navegadores Chrome, Firefox e Edge, conforme o requisito B-08.
 
-| Funcionalidade / Operação | Rota / Endpoint | Visitante (Público) | Administrador (Autenticado) |
-|---|---|:---:|:---:|
-| Visualizar mapa interativo e camadas temáticas | `GET /` | Permitido | Permitido |
-| Consultar indicadores socioeconômicos e aplicar filtros | `GET /api/indicadores` | Permitido | Permitido |
-| Utilizar recursos de acessibilidade (fonte e contraste) | Client-side | Permitido | Permitido |
-| Realizar autenticação (login administrativo) | `POST /api/auth/login` | Permitido | Permitido |
-| Acessar painel administrativo | `GET /admin` | Bloqueado | Permitido |
-| Enviar arquivos CSV para atualização da base | `POST /api/admin/indicadores/upload` | Bloqueado | Permitido |
-| Consultar logs de ingestão de dados | `GET /api/admin/logs` | Bloqueado | Permitido |
+Quanto à portabilidade, o ambiente de desenvolvimento deverá ser reproduzível por meio de Docker, permitindo a configuração uniforme das dependências e reduzindo diferenças entre os ambientes utilizados pelos integrantes.
 
-*Fonte: Elaborado por Josef Wojtyla (2026).*
+Quanto à manutenibilidade, a separação entre Front-end, API, serviços, autenticação, processamento de dados e persistência deverá ser preservada. Alterações em uma camada deverão causar o mínimo possível de impacto nas demais, respeitando as interfaces estabelecidas pela arquitetura.
 
-### Integridade dos Dados (Requisito B-04)
-
-Todos os arquivos CSV submetidos por administradores são obrigatoriamente submetidos às rotinas de validação do módulo `src/data` antes de qualquer persistência. O sistema valida cabeçalhos, tipagem de colunas, restrições numéricas e intervalos aceitáveis. Caso qualquer inconsistência estrutural seja identificada, a operação é abortada atomicamente sem persistência parcial, retornando relatório detalhado de erros em formato JSON e preservando o estado anterior da base de dados.
-
-### Usabilidade e Acessibilidade (Requisito B-03)
-
-A interface deve prover mecanismos independentes de navegação acessível, incluindo ajuste escalável do tamanho tipográfico, modo noturno e paleta de alto contraste, conforme estipulado no requisito B-03. Esses controles operam integralmente no Front-end via manipuladores de CSS/DOM, sem exigir requisições ao servidor e sem degradar a visualização dos elementos gráficos e cartográficos.
-
-### Compatibilidade e Responsividade (Requisito B-08)
-
-O sistema deve assegurar usabilidade completa a partir da largura mínima de 360 pixels, reorganizando dinamicamente componentes de filtros e painéis informativos para layout verticalizado em telas menores, mantendo compatibilidade verificada nos navegadores Google Chrome, Mozilla Firefox e Microsoft Edge.
-
-### Disponibilidade e Risco de Hospedagem em Nuvem
-
-A utilização da camada gratuita da plataforma de nuvem Vercel impõe limites de quota de processamento e conexões simultâneas. Essa restrição técnica está associada ao risco arquitetural mapeado na **Tabela 8 (Gerenciamento de Riscos)** do Documento de Visão e Projeto v1.1 (GRUPO DIJKSTRA, 2026), que prevê mitigação por meio do monitoramento periódico de consumo de recursos e da possibilidade de chaveamento para instâncias dedicadas caso as quotas da disciplina sejam atingidas.
-
-### Manutenibilidade e Separação de Camadas
-
-A arquitetura em três camadas deve ser preservada em todos os ciclos de evolução do código. É vedada a incorporação de chamadas diretas de banco de dados no Front-end ou em rotas HTTP sem a intermediação dos repositórios e serviços de domínio, assegurando que eventuais refatorações em regras analíticas ou no acesso a dados não propaguem efeitos colaterais para as demais partes da aplicação (SOMMERVILLE, 2018).
+Quanto à recuperação dos dados, conforme o plano de riscos do Documento de Visão, a equipe deverá realizar semanalmente o backup do banco de dados, permitindo restaurá-lo a partir da última cópia salva em caso de problema.
