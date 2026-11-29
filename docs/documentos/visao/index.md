@@ -12,12 +12,12 @@ O conteúdo está organizado em seis seções principais, complementadas pelas r
 
 O documento pode ser consultado diretamente abaixo ou aberto separadamente.
 
-[**Abrir PDF em uma nova aba**](docs-visao.pdf)
+[**Abrir PDF em uma nova aba**](../arquivos/docs-visao-final.pdf)
 
 ---
 
 <iframe
-    src="docs-visao-final.pdf"
+    src="../arquivos/docs-visao-final.pdf"
     width="100%"
     height="600"
     style="border: 1px solid #ccc; border-radius: 8px;"

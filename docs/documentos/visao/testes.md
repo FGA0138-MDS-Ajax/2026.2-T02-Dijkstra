@@ -31,9 +31,9 @@ Os casos TC-01 a TC-08 cobrem os itens classificados como MUST no backlog atual.
 5. Se passar de primeira: registre **Aprovado** e ciclo 1; não é preciso fazer outro ciclo, a menos que uma mudança posterior no sistema exija testar novamente.
 6. Se não puder executar: marque **Bloqueado**, informe o motivo e mantenha o ciclo em 0, pois nenhuma execução ocorreu. Bloqueado não significa aprovado.
 
-Para garantir o atendimento pleno aos requisitos do Backlog, a Tabela 19 apresenta o roteiro formal de casos de teste, englobando validações de nível unitário, de integração e de sistema. O tipo (funcional ou não funcional) de cada caso é o do requisito associado na Tabela 13.
+Para garantir o atendimento pleno aos requisitos do Backlog, o Quadro 18 apresenta o roteiro formal de casos de teste, englobando validações de nível unitário, de integração e de sistema. O tipo (funcional ou não funcional) de cada caso é o do requisito associado no Quadro 11.
 
-**Tabela 19 — Roteiro de testes.**  
+**Quadro 18 — Roteiro de testes.**  
 **Sistema:** Brasil HUB — Roteiro de testes.
 
 ### TC-01 — Filtrar dados por indicador e localidade
@@ -168,4 +168,4 @@ Para garantir o atendimento pleno aos requisitos do Backlog, a Tabela 19 apresen
 - **Reparo:** Nenhum
 - **Ciclo:** 0
 
-*Fonte: Elaborado por Fabiana Reis Souza e Ágatha Natasha Vieira (2026).*
+*Fonte: Autoria própria (2026).*
