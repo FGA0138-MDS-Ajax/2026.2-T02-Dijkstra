@@ -20,4 +20,6 @@ POSTGRESQL. **PostgreSQL 17 Documentation**. Disponível em: <https://www.postgr
 
 SOMMERVILLE, Ian. **Engenharia de software**. 10. ed. São Paulo: Pearson Education do Brasil, 2018.
 
+VAN ROSSUM, Guido; WARSAW, Barry; COGHLAN, Alyssa. **PEP 8: Style Guide for Python Code**. 2001. Disponível em: <https://peps.python.org/pep-0008/>. Acesso em: 29 nov. 2026.
+
 VERCEL. **Vercel Functions**. Disponível em: <https://vercel.com/docs/functions>. Acesso em: 7 out. 2026.
