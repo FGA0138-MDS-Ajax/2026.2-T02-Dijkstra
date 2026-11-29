@@ -188,9 +188,20 @@ Para garantir o atendimento pleno aos requisitos do Backlog, a Tabela 19 apresen
 - **Objetivo:** Verificar a apresentação cronológica dos períodos e seus valores.
 - **Pré-condição:** Recurso implementado; fixture com pelo menos três períodos disponíveis para o mesmo indicador e UF.
 - **Resultado esperado:** Períodos aparecem em ordem cronológica e os valores coincidem com a fixture. Períodos sem dado não são representados como zero. Rejeitar se período/valor estiver incorreto ou ausência for ocultada.
-- **Resultado realizado:** Não executado
+- **Resultado realizado:** Aprovado. Os valores retornados coincidem com a fixture da API (evidência: `DF IHDM Geral 2024`). A evolução não exibe a evolução dos valores caso a dimensão e/ou estado não sejam selecionados. 
 - **Reparo:** Nenhum
-- **Ciclo:** 0
+- **Ciclo:** 1
+- **Data:** 29/11/2026
+- **Versão/Commit:** `f909fb1`
+- **Ambiente:** Local (WSL + Docker Compose, nginx em :3000), Vivado
+- **Responsável:** Eduardo Brito
+- **Evidência:** 
+
+![](docs/assets/testes/sistema/TC-11_evolucao_df_2024.png)
+
+![](docs/assets/testes/sistema/TC-11_evolucao_ma_2024_sem-dimensao.png)
+
+![](docs/assets/testes/sistema/TC-11_evolucao_sem-estado_sem-ano-referencia.png)
 
 ### TC-12 — Exportar os dados selecionados
 
@@ -199,8 +210,23 @@ Para garantir o atendimento pleno aos requisitos do Backlog, a Tabela 19 apresen
 - **Objetivo:** Verificar se o arquivo contém o mesmo conjunto filtrado que a tela.
 - **Pré-condição:** Exportação implementada; consulta filtrada com valores e metadados conhecidos; formato definido.
 - **Resultado esperado:** Arquivo é válido no formato anunciado e contém somente os registros filtrados, com campos definidos pelo produto (indicador, localidade, período, unidade e fonte). Conteúdo coincide com a tela/fixture. Rejeitar se registros ou valores divergirem.
-- **Resultado realizado:** Não executado
+- **Resultado realizado:** Aprovado. O arquivo é exportado no formato válido: extensão `.csv`, nome do arquivo contém os filtros selecionados. O arquivo contém somente os filtros selecionados pelo usuário, definindo também os valores de cada campo. Os valores coincidem com a tela.
 - **Reparo:** Nenhum
-- **Ciclo:** 0
+- **Ciclo:** 1
+- **Data:** 29/11/2026
+- **Versão/Commit:** `f909fb1`
+- **Ambiente:** Local (WSL + Docker Compose, nginx em :3000), Vivado
+- **Responsável:** Eduardo Brito
+- **Evidência:** 
+
+![](docs/assets/testes/sistema/TC-12_popup_exportar_indicadores.png)
+
+![](docs/assets/testes/sistema/TC-12_download_arquivo_valido.png)
+
+![](docs/assets/testes/sistema/TC-12_arquivo_contem_registros_filtrados.png)
+
+![](docs/assets/testes/sistema/TC-12_pe_2024_filtrado_evolucao.png)
+
+![](docs/assets/testes/sistema/TC-12_pe_2000_filtrado_evolucao.png)
 
 *Fonte: Elaborado por Fabiana Reis Souza e Ágatha Natasha Vieira (2026).*
