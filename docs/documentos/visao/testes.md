@@ -163,7 +163,13 @@ tests/test_funcionalidade_api.py::test_integracao_contrato_dados_para_tabela_e_g
 - **Ambiente:** Local (WSL + Docker Compose, nginx em :3000), Chrome e Edge
 - **Responsável:** Lucas
 - **Dados utilizados:** fixture TESTE (seed 42; IDHM; 27 UFs; 1991, 2010 e 2024)
-- **Evidência:** `../../assets/testes/sistema/TC-03_mapa_geral_1991.png`, `../../assets/testes/sistema/TC-03_mapa_geral_2010.png`, `../../assets/testes/sistema/TC-03_mapa_geral_2024.png`, `../../assets/testes/sistema/TC-03_mapa_renda.png`
+- **Evidências visuais:**
+
+| Cenário | Captura | Cenário | Captura |
+|---|---|---|---|
+| **Mapa Geral (1991)** | ![Mapa Geral 1991](../../assets/testes/sistema/TC-03_mapa_geral_1991.png) | **Mapa Geral (2010)** | ![Mapa Geral 2010](../../assets/testes/sistema/TC-03_mapa_geral_2010.png) |
+| **Mapa Geral (2024)** | ![Mapa Geral 2024](../../assets/testes/sistema/TC-03_mapa_geral_2024.png) | **Filtro Renda** | ![Filtro Renda](../../assets/testes/sistema/TC-03_mapa_renda.png) |
+
 
 ### TC-04 — Usar as opções de acessibilidade
 
@@ -180,7 +186,14 @@ tests/test_funcionalidade_api.py::test_integracao_contrato_dados_para_tabela_e_g
 - **Ambiente:** Local (WSL + Docker Compose, nginx em :3000), Chrome e Edge
 - **Responsável:** Lucas
 - **Dados utilizados:** fixture TESTE (seed 42; IDHM; 27 UFs; 1991, 2010 e 2024)
-- **Evidência:** `../../assets/testes/sistema/TC-04_contraste.png`, `../../assets/testes/sistema/TC-04_foco_teclado.png`, `../../assets/testes/sistema/TC-04_fonte_extra_grande.png`, `../../assets/testes/sistema/TC-04_fonte_grande.png`, `../../assets/testes/sistema/TC-04_fonte_padrao.png`, `../../assets/testes/sistema/TC-04_modo_noturno.png`
+- **Evidências visuais:**
+
+| Cenário | Captura | Cenário | Captura |
+|---|---|---|---|
+| **Fonte Padrão** | ![Fonte Padrão](../../assets/testes/sistema/TC-04_fonte_padrao.png) | **Fonte Grande** | ![Fonte Grande](../../assets/testes/sistema/TC-04_fonte_grande.png) |
+| **Fonte Extra Grande** | ![Fonte Extra Grande](../../assets/testes/sistema/TC-04_fonte_extra_grande.png) | **Modo Noturno** | ![Modo Noturno](../../assets/testes/sistema/TC-04_modo_noturno.png) |
+| **Alto Contraste** | ![Alto Contraste](../../assets/testes/sistema/TC-04_contraste.png) | **Foco por Teclado** | ![Foco por Teclado](../../assets/testes/sistema/TC-04_foco_teclado.png) |
+
 
 ### TC-05 — Permitir upload de arquivo CSV somente ao administrador
 
@@ -197,7 +210,13 @@ tests/test_funcionalidade_api.py::test_integracao_contrato_dados_para_tabela_e_g
 - **Ambiente:** Local (WSL + Docker Compose, nginx em :3000), Chrome e Edge
 - **Responsável:** Lucas
 - **Dados utilizados:** fixture TESTE (seed 42; IDHM; 27 UFs; 1991, 2010 e 2024)
-- **Evidência:** `../../assets/testes/sistema/TC-05_base_valida.png`, `../../assets/testes/sistema/TC-05_login_admin.png`, `../../assets/testes/sistema/TC-05_upload_invalido.png`, `../../assets/testes/sistema/TC-05_upload_valido.png`
+- **Evidências visuais:**
+
+| Cenário | Captura | Cenário | Captura |
+|---|---|---|---|
+| **Login Administrativo** | ![Login Admin](../../assets/testes/sistema/TC-05_login_admin.png) | **Upload Válido** | ![Upload Válido](../../assets/testes/sistema/TC-05_upload_valido.png) |
+| **Base Atualizada** | ![Base Atualizada](../../assets/testes/sistema/TC-05_base_valida.png) | **Upload Inválido Rejeitado** | ![Upload Inválido](../../assets/testes/sistema/TC-05_upload_invalido.png) |
+
 
 ### TC-06 — Responder à consulta de filtro em até 3 segundos
 
@@ -258,7 +277,7 @@ tests/test_funcionalidade_api.py::test_b05_parametros_invalidos_retornam_422_sem
 - **Pré-condição:** Versão de homologação publicada; Chrome, Firefox e Edge disponíveis; viewport de 360 px e uma largura maior definidos.
 - **Resultado esperado:** Em cada navegador e largura, mapa, filtros, textos e controles não ficam sobrepostos ou cortados; funções MUST permanecem utilizáveis. Rejeitar se conteúdo/controle essencial ficar inacessível ou quebrado.
 - **Resultado realizado:**
-- - Ciclo 1 – Reprovado. Em 360 px, no Chrome e no Edge (nos temas claro, escuro e alto contraste), o cabeçalho fixo ocupa cerca de 38% da altura da tela, cobre o topo do popup do estado, o botão "Limpar Comparação" fica atrás dele e o rótulo "São Paulo" é cortado na borda direita. Esperado: nada sobreposto ou cortado. (`18/11/2026`, commit `1846655`, Local WSL + Docker Compose, responsável: Felipe; evidências: `../../assets/testes/sistema/TC-07_chrome_360px.png`, `../../assets/testes/sistema/TC-07_edge_360px.png`)
+- - Ciclo 1 – Reprovado. Em 360 px, no Chrome e no Edge (nos temas claro, escuro e alto contraste), o cabeçalho fixo ocupa cerca de 38% da altura da tela, cobre o topo do popup do estado, o botão "Limpar Comparação" fica atrás dele e o rótulo "São Paulo" é cortado na borda direita. Esperado: nada sobreposto ou cortado. (`18/11/2026`, commit `1846655`, Local WSL + Docker Compose, responsável: Felipe)
 - - Ciclo 2 – Aprovado. Retestado em `360×800` no Chromium e no Firefox (rotas `/mapa.html` e `/sobre.html`), além da suíte automatizada completa em `375px` e `1280px` no Chromium, Firefox e WebKit (`142 passed, 5 skipped, 0 failed` em `npx playwright test`). O cabeçalho passou a se comportar com `position: static` no mobile, eliminando qualquer sobreposição sobre o popup/controles, e todas as medições resultaram em `scrollWidth = 360` (`<= clientWidth = 360`), sem cortes nem rolagem horizontal.
 - **Reparo:**
 - - Correção aplicada no PR #99 (commit `0df3556` — ajuste do cabeçalho fixo e margem no mobile) e no PR #105 (commit `46304b3` — correção de largura e overflow em `.sobre-container` e `.sobre-hero` para `<= 375px`, com validação via `tests/test_front/acessibilidade.spec.js`).
@@ -267,7 +286,14 @@ tests/test_funcionalidade_api.py::test_b05_parametros_invalidos_retornam_422_sem
 - **Versão/Commit:** `09e0b82` (produção Vercel) / `46304b3` (PR #105)
 - **Ambiente:** Produção Vercel (`https://brasil-hub-mu.vercel.app`) em Chromium e Firefox (`360×800`) + suíte Playwright local (`Chromium`, `Firefox`, `WebKit`)
 - **Responsável:** Felipe (Ciclo 1) e Josef (Ciclo 2)
-- **Evidência:** `../../assets/testes/sistema/TC-07_chrome_360px.png`, `../../assets/testes/sistema/TC-07_edge_360px.png`, `../../assets/testes/sistema/TC-07_ciclo2_360px.png`
+- **Evidências visuais:**
+
+| Ciclo / Navegador | Captura |
+|---|---|
+| **Ciclo 1 — Reprovado (Chrome 360px)** | ![TC-07 Ciclo 1 Chrome 360px](../../assets/testes/sistema/TC-07_chrome_360px.png) |
+| **Ciclo 1 — Reprovado (Edge 360px)** | ![TC-07 Ciclo 1 Edge 360px](../../assets/testes/sistema/TC-07_edge_360px.png) |
+| **Ciclo 2 — Aprovado (360×800 pós-correção)** | ![TC-07 Ciclo 2 360px Aprovado](../../assets/testes/sistema/TC-07_ciclo2_360px.png) |
+
 
 ### TC-08 — Proteger a senha administrativa armazenada
 
@@ -429,7 +455,10 @@ tests/test_funcionalidade_api.py::test_senha_administrativa_nao_fica_legivel_no_
 - **Ambiente:** Local (WSL + Docker Compose, nginx em :3000), Chrome
 - **Responsável:** Felipe
 - **Dados utilizados:** fixture TESTE, DF e BA em 2021, quatro dimensões do IDHM
-- **Evidência:** `../../assets/testes/sistema/TC-09_chrome_DF-BA_2021.png`
+- **Evidência visual:**
+
+![Comparação DF e BA em 2021](../../assets/testes/sistema/TC-09_chrome_DF-BA_2021.png)
+
 
 ### TC-10 — Manter gráficos e tabela coerentes com os filtros
 
@@ -446,7 +475,14 @@ tests/test_funcionalidade_api.py::test_senha_administrativa_nao_fica_legivel_no_
 - **Ambiente:** Local (WSL + Docker Compose, nginx em :3000), Chrome
 - **Responsável:** Felipe
 - **Dados utilizados:** fixture TESTE (RR/1991/renda nulo de propósito)
-- **Evidência:** `../../assets/testes/sistema/TC-10_chrome_DF_2021.png`, `../../assets/testes/sistema/TC-10_chrome_RR_1991_sem-dados.png`, `../../assets/testes/sistema/TC-10_Bahia_2021_corretos.png`
+- **Evidências visuais:**
+
+| Cenário | Captura |
+|---|---|
+| **DF (2021) — Gráfico e Tabela** | ![DF 2021](../../assets/testes/sistema/TC-10_chrome_DF_2021.png) |
+| **Bahia (2021) — Valores Corretos** | ![Bahia 2021](../../assets/testes/sistema/TC-10_Bahia_2021_corretos.png) |
+| **RR (1991) — Sem Dados Preservado** | ![RR 1991 Sem Dados](../../assets/testes/sistema/TC-10_chrome_RR_1991_sem-dados.png) |
+
 
 ### TC-11 — Apresentar evolução temporal em ordem correta
 
@@ -463,7 +499,10 @@ tests/test_funcionalidade_api.py::test_senha_administrativa_nao_fica_legivel_no_
 - **Ambiente:** Produção Vercel (`https://brasil-hub-mu.vercel.app`) com PostgreSQL (Supabase) + Playwright E2E (`Chromium`, `Firefox`, `WebKit`)
 - **Responsável:** Josef
 - **Dados utilizados:** Base oficial (1.728 registros), seleção `AM` + `longevidade` (1991 a 2024)
-- **Evidência:** `../../assets/testes/sistema/TC-11_linha_tempo_AM_longevidade.png`
+- **Evidência visual:**
+
+![Linha do Tempo AM Longevidade 1991 a 2024](../../assets/testes/sistema/TC-11_linha_tempo_AM_longevidade.png)
+
 
 ### TC-12 — Exportar os dados selecionados
 
@@ -487,6 +526,9 @@ DF;IDHM;renda;2024;0.837;índice;IPEA
 - **Ambiente:** Produção Vercel (`https://brasil-hub-mu.vercel.app`) em Chromium (`1280×800`) com PostgreSQL (Supabase)
 - **Responsável:** Josef
 - **Dados utilizados:** Base oficial (1.728 registros), recorte `DF` no período `2024` (4 dimensões)
-- **Evidência:** `../../assets/testes/sistema/TC-12_painel_exportar_csv.png`
+- **Evidência visual:**
+
+![Painel de Exportação CSV DF 2024](../../assets/testes/sistema/TC-12_painel_exportar_csv.png)
+
 
 *Fonte: Autoria própria (2026).*

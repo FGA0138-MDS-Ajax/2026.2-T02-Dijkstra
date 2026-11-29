@@ -93,7 +93,20 @@ Abaixo estão registradas as evidências visuais da integração entre o Mapa In
 | **TI-03 — Filtragem por Dimensão do IDHM e atualização da legenda** | ![Evidência TI-03](../assets/testes/S4-03/TI-03.png) |
 | **TI-04 — Tratamento visual de estado da API e resposta integrada** | ![Evidência TI-04](../assets/testes/S4-03/TI-04.png) |
 
-> **Registro completo dos ciclos (TC-01 a TC-12):** Os resultados realizados, reparos, histórico de ciclos (incluindo os Ciclos 1 e 2 de **TC-07** e **TC-08**), dados utilizados, commits, ambientes e responsáveis de todos os 12 casos estão documentados na Seção 6.2 de [Testes de Software (Documento de Visão)](../documentos/visao/testes.md), com as respectivas capturas em `docs/assets/testes/sistema/`.
+### Evidências dos Testes de Sistema (TC-03 a TC-12)
+
+| Caso / Cenário Validado | Evidência Capturada |
+| :--- | :---: |
+| **TC-03 — Mapa Interativo (IDHM Geral 2024 e Filtro Renda)** | ![TC-03 Mapa 2024](../assets/testes/sistema/TC-03_mapa_geral_2024.png)<br>![TC-03 Filtro Renda](../assets/testes/sistema/TC-03_mapa_renda.png) |
+| **TC-04 — Acessibilidade (Modo Noturno e Alto Contraste)** | ![TC-04 Modo Noturno](../assets/testes/sistema/TC-04_modo_noturno.png)<br>![TC-04 Alto Contraste](../assets/testes/sistema/TC-04_contraste.png) |
+| **TC-05 — Upload CSV Administrativo (Válido e Inválido)** | ![TC-05 Upload Válido](../assets/testes/sistema/TC-05_upload_valido.png)<br>![TC-05 Upload Inválido](../assets/testes/sistema/TC-05_upload_invalido.png) |
+| **TC-07 — Responsividade `360px` (Ciclo 1 Reprovado → Ciclo 2 Aprovado)** | ![TC-07 Ciclo 1 Chrome](../assets/testes/sistema/TC-07_chrome_360px.png)<br>![TC-07 Ciclo 2 Aprovado](../assets/testes/sistema/TC-07_ciclo2_360px.png) |
+| **TC-09 — Comparação Lado a Lado (DF × BA em 2021)** | ![TC-09 DF vs BA](../assets/testes/sistema/TC-09_chrome_DF-BA_2021.png) |
+| **TC-10 — Coerência Gráfico/Tabela e Preservação de Nulos (DF 2021 e RR 1991)** | ![TC-10 DF 2021](../assets/testes/sistema/TC-10_chrome_DF_2021.png)<br>![TC-10 RR 1991 Sem Dados](../assets/testes/sistema/TC-10_chrome_RR_1991_sem-dados.png) |
+| **TC-11 — Linha do Tempo Cronológica (AM Longevidade 1991–2024)** | ![TC-11 Linha do Tempo AM](../assets/testes/sistema/TC-11_linha_tempo_AM_longevidade.png) |
+| **TC-12 — Exportação CSV Filtrada (DF 2024)** | ![TC-12 Exportação CSV](../assets/testes/sistema/TC-12_painel_exportar_csv.png) |
+
+> **Registro completo dos ciclos (TC-01 a TC-12):** Os resultados realizados, reparos, histórico de ciclos (incluindo os Ciclos 1 e 2 de **TC-07** e **TC-08**), dados utilizados, commits, ambientes e responsáveis de todos os 12 casos estão documentados na Seção 6.2 de [Testes de Software (Documento de Visão)](../documentos/visao/testes.md), com todas as 23 capturas disponíveis em `docs/assets/testes/sistema/`.
 
 ---
 
