@@ -167,9 +167,9 @@ def _tratar_exportacao(caminho: Path) -> pd.DataFrame:
         "ano": anos.astype("int64"),
         "dimensao": dimensao,
         "valor": _converter_valor(df["valor"]),
-        "nome_indicador": df["nome_indicador"].str.strip().fillna("IDHM") if "nome_indicador" in df else "IDHM",
-        "unidade_medida": df["unidade_medida"].str.strip().fillna("índice") if "unidade_medida" in df else "índice",
-        "fonte": df["fonte"].str.strip() if "fonte" in df else pd.NA,
+        "nome_indicador": df["nome_indicador"].str.strip().replace("", pd.NA).fillna("IDHM") if "nome_indicador" in df else "IDHM" ,
+        "unidade_medida": ( df["unidade_medida"].str.strip().replace("", pd.NA).fillna("índice") if "unidade_medida" in df else "índice" ),
+        "fonte": ( df["fonte"].str.strip().replace("", pd.NA) if "fonte" in df else pd.NA ),
     })
 
     return resultado.drop_duplicates(
