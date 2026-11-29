@@ -7,3 +7,15 @@ __pycache__/
 
 .env
 .vercel/
+
+# Ambiente Python / Testes
+.venv/
+.pytest_cache/
+
+# Playwright / Node
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
