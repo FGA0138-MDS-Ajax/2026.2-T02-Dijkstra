@@ -20,7 +20,7 @@ O código segue a política de branches: a branch `develop` guarda a versão est
 
 ## 6.2. Roteiro de teste
 
-Os casos TC-01 a TC-08 cobrem os itens classificados como MUST no backlog atual. Os casos TC-09 a TC-12 correspondem a itens SHOULD/COULD e só se aplicam se essas funcionalidades forem implementadas. “Resultado realizado” permanece não executado até que a equipe realize e registre cada teste.
+Os casos TC-01 a TC-08 cobrem os itens classificados como MUST no backlog atual. Os casos TC-09 a TC-12 correspondem a itens SHOULD/COULD: TC-09 e TC-10 foram executados na S8-04, e TC-11 e TC-12 (B-07 e B-11, implementados na Sprint 8) foram executados na Sprint 10. “Resultado realizado” permanece não executado até que a equipe realize e registre cada teste.
 
 ### Regras para preencher “Resultado realizado”, “Reparo” e “Ciclo”
 
