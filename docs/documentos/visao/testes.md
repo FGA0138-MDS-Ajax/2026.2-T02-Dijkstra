@@ -20,7 +20,7 @@ O código segue a política de branches: a branch `develop` guarda a versão est
 
 ## 6.2. Roteiro de teste
 
-Os casos TC-01 a TC-08 cobrem os itens classificados como MUST no backlog atual. Os casos TC-09 a TC-12 correspondem a itens SHOULD/COULD; TC-09 e TC-10 foram executados na S8-04, e TC-11 e TC-12 (B-07 e B-11, implementados na Sprint 8) ainda não foram executados. “Resultado realizado” permanece não executado até que a equipe realize e registre cada teste.
+Os casos TC-01 a TC-08 cobrem os itens classificados como MUST no backlog atual. Os casos TC-09 a TC-12 correspondem a itens SHOULD/COULD: TC-09 e TC-10 foram executados na S8-04, e TC-11 e TC-12 (B-07 e B-11, implementados na Sprint 8) foram executados na Sprint 10. “Resultado realizado” permanece não executado até que a equipe realize e registre cada teste.
 
 ### Regras para preencher “Resultado realizado”, “Reparo” e “Ciclo”
 
@@ -197,11 +197,11 @@ Para garantir o atendimento pleno aos requisitos do Backlog, a Tabela 19 apresen
 - **Responsável:** Eduardo Brito
 - **Evidência:** 
 
-![](docs/assets/testes/sistema/TC-11_evolucao_df_2024.png)
+![](/docs/assets/testes/sistema/TC-11_evolucao_df_2024.png)
 
-![](docs/assets/testes/sistema/TC-11_evolucao_ma_2024_sem-dimensao.png)
+![](/docs/assets/testes/sistema/TC-11_evolucao_ma_2024_sem-dimensao.png)
 
-![](docs/assets/testes/sistema/TC-11_evolucao_sem-estado_sem-ano-referencia.png)
+![](/docs/assets/testes/sistema/TC-11_evolucao_sem-estado_sem-ano-referencia.png)
 
 ### TC-12 — Exportar os dados selecionados
 
@@ -219,14 +219,14 @@ Para garantir o atendimento pleno aos requisitos do Backlog, a Tabela 19 apresen
 - **Responsável:** Eduardo Brito
 - **Evidência:** 
 
-![](docs/assets/testes/sistema/TC-12_popup_exportar_indicadores.png)
+![](/docs/assets/testes/sistema/TC-12_popup_exportar_indicadores.png)
 
-![](docs/assets/testes/sistema/TC-12_download_arquivo_valido.png)
+![](/docs/assets/testes/sistema/TC-12_download_arquivo_valido.png)
 
-![](docs/assets/testes/sistema/TC-12_arquivo_contem_registros_filtrados.png)
+![](/docs/assets/testes/sistema/TC-12_arquivo_contem_registros_filtrados.png)
 
-![](docs/assets/testes/sistema/TC-12_pe_2024_filtrado_evolucao.png)
+![](/docs/assets/testes/sistema/TC-12_pe_2024_filtrado_evolucao.png)
 
-![](docs/assets/testes/sistema/TC-12_pe_2000_filtrado_evolucao.png)
+![](/docs/assets/testes/sistema/TC-12_pe_2000_filtrado_evolucao.png)
 
 *Fonte: Elaborado por Fabiana Reis Souza e Ágatha Natasha Vieira (2026).*
