@@ -1,5 +1,7 @@
 # 3. Referências Bibliográficas
 
+ATLAS DO DESENVOLVIMENTO HUMANO NO BRASIL. Consulta: planilha de dados do IDHM por UF. Programa das Nações Unidas para o Desenvolvimento; Instituto de Pesquisa Econômica Aplicada; Fundação João Pinheiro. [s.d.]. Disponível em: <https://www.atlasbrasil.org.br/consulta/planilha>. Acesso em: 29 set. 2026.
+
 BASS, Len; CLEMENTS, Paul; KAZMAN, Rick. **Software Architecture in Practice**. 4. ed. Boston: Addison-Wesley Professional, 2021.
 
 DOCKER. **Docker Documentation**. Disponível em: <https://docs.docker.com/>. Acesso em: 15 nov. 2026.
@@ -8,7 +10,7 @@ FASTAPI. **FastAPI documentation**. Disponível em: <https://fastapi.tiangolo.co
 
 FIELDING, Roy Thomas. **Architectural Styles and the Design of Network-based Software Architectures**. 2000. Tese (Doutorado em Ciência da Informação e Computação) – University of California, Irvine, 2000.
 
-GRUPO DIJKSTRA. **Documento de Visão do Produto e do Projeto** – Brasil Hub. Versão 1.2. Brasília: Universidade de Brasília (UnB), 2026.
+GRUPO DIJKSTRA. **Documento de Visão do Produto e do Projeto** – Brasil Hub. Brasília: Universidade de Brasília (UnB), 2026.
 
 IBGE. **Instituto Brasileiro de Geografia e Estatística**. Disponível em: <https://www.ibge.gov.br>. Acesso em: 7 out. 2026.
 

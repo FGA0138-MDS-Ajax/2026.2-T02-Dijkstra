@@ -74,6 +74,6 @@ O objetivo principal é atendido pelos requisitos B-01 e B-06 do Quadro 11. O ob
 - **Banco de dados:** PostgreSQL em substituição ao SQLite, que não se adequa bem à hospedagem na Vercel: por ser um banco baseado em arquivo, exigiria armazenar o banco no Vercel Blob, que possui limite de espaço. O PostgreSQL é um sistema de gerenciamento de banco de dados relacional robusto e de código aberto, acessado como serviço externo, sem depender do armazenamento da hospedagem, e com boa integração ao ecossistema Python.
 - **Frontend:** JavaScript para garantir a reatividade da interface aliado ao Leaflet para renderização dos mapas geográficos.
 - **Deploy e hospedagem:** Vercel e GitHub Pages (documentação).
-- **Testes:** Pytest para os testes de unidade da manipulação de dados no back-end Python e Jest componentes do front-end JavaScript.
+- **Testes:** Pytest para os testes de unidade e integração no back-end Python e Playwright para testes automatizados ponta a ponta (E2E) da interface em Chromium, Firefox e WebKit (em substituição ao Jest inicialmente previsto).
 - **Documentação:** MkDocs com Material Theme hospedado no GitHub Pages conforme infraestrutura padrão da disciplina.
 - **Canal de comunicação:** WhatsApp para alinhamentos rápidos diários e GitHub Projects — Kanban — para o rastreamento oficial de Issues e Sprints.

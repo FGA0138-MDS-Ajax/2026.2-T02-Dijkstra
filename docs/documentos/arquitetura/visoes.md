@@ -8,7 +8,7 @@ A visão de uso apresenta o sistema a partir das funcionalidades disponíveis pa
 
 O Visitante não necessita de autenticação e pode consultar os indicadores socioeconômicos disponibilizados pelo sistema, utilizar o mapa interativo, aplicar os filtros por estado e pelas dimensões do IDH, utilizar os recursos de acessibilidade e, quando implementados, utilizar os recursos complementares de comparação, tabelas, linha do tempo e exportação de dados.
 
-O Administrador representa o usuário autenticado responsável pela manutenção dos dados da plataforma. Além das funcionalidades disponíveis ao Visitante, possui acesso à área administrativa e pode realizar o envio de arquivos CSV do IPEA para atualização da base de dados.
+O Administrador representa o usuário autenticado responsável pela manutenção dos dados da plataforma. Além das funcionalidades disponíveis ao Visitante, possui acesso à área administrativa e pode realizar o envio de arquivos CSV do Atlas do Desenvolvimento Humano no Brasil (PNUD/Ipea/FJP) para atualização da base de dados.
 
 A **Figura 2** apresenta o diagrama de casos de uso do sistema, destacando os casos de uso prioritários do produto — consulta aos indicadores no mapa interativo (B-01), aplicação de filtros dinâmicos (B-02), utilização dos recursos de acessibilidade (B-03) e gerenciamento administrativo por meio de upload de dados (B-04 e B-09) — evidenciando a relação de herança na qual o Administrador estende as capacidades do Visitante.
 

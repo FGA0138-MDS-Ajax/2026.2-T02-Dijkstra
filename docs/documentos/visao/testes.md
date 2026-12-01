@@ -16,11 +16,11 @@ Os testes unitários e de integração devem ser executados durante o desenvolvi
 
 O resultado será aprovado quando o que aconteceu corresponder ao resultado esperado e houver evidência. Será reprovado quando houver diferença; nesse caso, a equipe registra o defeito, corrige o sistema e executa o teste novamente, anotando cada tentativa. Será bloqueado se não puder ser executado por falta de ambiente ou dado. Se ainda não foi realizado, deve constar como não executado — não como aprovado.
 
-O código segue a política de branches: a branch `develop` guarda a versão estável e só recebe alterações por pull request revisado; o trabalho é feito em branches nomeadas `feature/B-XX-nome`, e os commits seguem o padrão Conventional Commits (`feat`, `fix`, `docs`, `test`). Cada pull request gera um ambiente de homologação para os testes; a branch `main` é atualizada a partir da `develop` ao final de cada Sprint.
+O código segue a política de branches: a branch `developer` guarda a versão estável e só recebe alterações por pull request revisado; o trabalho é feito em branches nomeadas `feature/B-XX-nome`, e os commits seguem o padrão Conventional Commits (`feat`, `fix`, `docs`, `test`). Cada pull request gera um ambiente de homologação para os testes; a branch `main` é atualizada a partir da `developer` ao final de cada Sprint.
 
 ## 6.2. Roteiro de teste
 
-Os casos TC-01 a TC-08 cobrem os itens classificados como MUST no backlog atual. Os casos TC-09 a TC-12 correspondem a itens SHOULD/COULD e só se aplicam se essas funcionalidades forem implementadas. “Resultado realizado” permanece não executado até que a equipe realize e registre cada teste.
+Os casos TC-01 a TC-08 cobrem os itens classificados como MUST no backlog atual, e os casos TC-09 a TC-12 correspondem aos itens SHOULD/COULD (`B-06`, `B-07`, `B-10` e `B-11`), todos implementados, executados e aprovados até a Sprint 10.
 
 ### Regras para preencher “Resultado realizado”, “Reparo” e “Ciclo”
 
