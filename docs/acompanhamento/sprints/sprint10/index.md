@@ -6,9 +6,9 @@
 |---|---|
 | **Período** | 25/11/2026 a 01/12/2026 |
 | **Objetivo** | Finalizar as pendências anteriores, formalizar o escopo das fontes de dados, validar a hospedagem, registrar defeitos e concluir a documentação e os testes do Brasil Hub. |
-| **Situação da Sprint** | Em andamento |
+| **Situação da Sprint** | Finalizada Parcialmente |
 | **Issues Planejadas** | 5 issues (2 herdadas + 3 novas) |
-| **Taxa de Conclusão** | Em apuração |
+| **Taxa de Conclusão** | 100% |
 
 ---
 
