@@ -13,7 +13,7 @@ A metodologia será suportada por dois métodos principais:
 - **Processo:** Scrum, com Sprints de 7 dias.
 - **Procedimentos:** Planning, Daily, Review, Retrospective, code review e programação em pares.
 - **Métodos:** Scrum, XP e GQM.
-- **Ferramentas:** GitHub Projects, GitHub, Pytest, Jest, MkDocs, WhatsApp e Discord.
+- **Ferramentas:** GitHub Projects, GitHub, Pytest, Playwright, MkDocs, WhatsApp e Discord.
 
 ## 2.2. Organização do Projeto
 
@@ -44,17 +44,17 @@ O roteiro de entregas de valor do projeto está estruturado em ciclos incrementa
 | Sprint | Produto (entrega) | Data de início | Data de fim | Entregáveis | Responsáveis | (%) de conclusão |
 |---|---|---|---|---|---|---:|
 | Sprint 1 | Definição do Produto | 23/09/2026 | 29/09/2026 | Documento de Visão | Todos | 100 |
-| Sprint 2 | Definição de Arquitetura | 30/09/2026 | 06/10/2026 | Documento de Arquitetura (inclui a definição do banco de dados) | Todos | 0 |
-| Sprint 3 | Ambiente e Backend Base | 07/10/2026 | 13/10/2026 | Ambiente configurado (repositório, estrutura front/back), leitura e tratamento dos CSV do Atlas com Pandas, API de consulta e desempenho dos dados (B-05) | Todos | 0 |
-| Sprint 4 | Mapa e Filtros | 14/10/2026 | 20/10/2026 | Mapa interativo e filtros dinâmicos (B-01, B-02) | Todos | 0 |
-| Sprint 5 | Segurança e Administração | 21/10/2026 | 27/10/2026 | Segurança e área do administrador (B-09, B-04) | Todos | 0 |
-| Sprint 6 | Acessibilidade e Compatibilidade | 28/10/2026 | 03/11/2026 | Acessibilidade e compatibilidade entre dispositivos e navegadores (B-03, B-08) | Todos | 0 |
-| Sprint 7 | Comparação e Visualização | 04/11/2026 | 10/11/2026 | Comparação lado a lado e gráficos e tabelas (B-06, B-10) | Todos | 0 |
-| Sprint 8 | Funcionalidades Complementares | 11/11/2026 | 17/11/2026 | Exportação de dados (B-11), linha do tempo (B-07) e testes de sistema | Todos | 0 |
-| Sprint 9 | Estabilização e Apresentação | 18/11/2026 | 24/11/2026 | Débito técnico, correção de defeitos, testes finais e preparação da apresentação | Todos | 0 |
-| Sprint 10 | Finalização e Consolidação | 25/11/2026 | 01/12/2026 | Pendências da Sprint 9 (testes de regressão, auditoria de segurança e publicação da documentação), formalização da fonte única de dados (Atlas), validação da hospedagem e registro de defeitos | Todos | 0 |
+| Sprint 2 | Definição de Arquitetura | 30/09/2026 | 06/10/2026 | Documento de Arquitetura (inclui a definição do banco de dados) | Todos | 100 |
+| Sprint 3 | Ambiente e Backend Base | 07/10/2026 | 13/10/2026 | Ambiente configurado (repositório, estrutura front/back), leitura e tratamento dos CSV do Atlas com Pandas, API de consulta e desempenho dos dados (B-05) | Todos | 100 |
+| Sprint 4 | Mapa e Filtros | 14/10/2026 | 20/10/2026 | Mapa interativo e filtros dinâmicos (B-01, B-02) | Todos | 100 |
+| Sprint 5 | Segurança e Administração | 21/10/2026 | 27/10/2026 | Segurança e área do administrador (B-09, B-04) | Todos | 100 |
+| Sprint 6 | Acessibilidade e Compatibilidade | 28/10/2026 | 03/11/2026 | Acessibilidade e compatibilidade entre dispositivos e navegadores (B-03, B-08) | Todos | 100 |
+| Sprint 7 | Comparação e Visualização | 04/11/2026 | 10/11/2026 | Comparação lado a lado e gráficos e tabelas (B-06, B-10) | Todos | 100 |
+| Sprint 8 | Funcionalidades Complementares | 11/11/2026 | 17/11/2026 | Exportação de dados (B-11), linha do tempo (B-07) e testes de sistema | Todos | 100 |
+| Sprint 9 | Estabilização e Apresentação | 18/11/2026 | 24/11/2026 | Débito técnico, correção de defeitos, testes finais e preparação da apresentação | Todos | 100 |
+| Sprint 10 | Finalização e Consolidação | 25/11/2026 | 01/12/2026 | Pendências da Sprint 9 (testes de regressão, auditoria de segurança e publicação da documentação), formalização da fonte única de dados (Atlas), validação da hospedagem e registro de defeitos | Todos | 100 |
 
-*Fonte: Autoria própria (2026).*
+*Fonte: Autoria própria (2026). Os percentuais refletem a conclusão integral das entregas até o encerramento do projeto em 01/12/2026 (eventuais pendências intermediárias das Sprints 3, 5, 6 e 9 foram quitadas nos ciclos seguintes, conforme detalhado no GQM de Projeto).*
 
 A distribuição dos requisitos entre as Sprints considerou: (i) o calendário da disciplina, com as Sprints 1 e 2 dedicadas à documentação de visão e arquitetura e as Sprints 9 e 10 reservadas à estabilização, aos testes finais, à consolidação da documentação e à preparação da apresentação; (ii) a prioridade MoSCoW (MUST, SHOULD e COULD) do Quadro 11, concluindo todos os requisitos MUST até a Sprint 6; e (iii) as dependências técnicas entre os requisitos, como a base do backend antes do mapa e dos filtros e o login antes do upload de dados. Os requisitos classificados como COULD (B-07 e B-11) são desenvolvidos apenas se houver tempo e recurso extra, conforme o Quadro 8. Por se tratar de um planejamento macro, sem estimativa formal de esforço, o escopo de cada Sprint é confirmado na Sprint Planning e revisado conforme os critérios do Quadro 7. Os testes unitários e de integração ocorrem em todas as Sprints, conforme a Definição de Pronto (Seção 3), e as Sprints 8 a 10 reforçam os testes de sistema. O projeto é considerado concluído quando todos os requisitos MUST do backlog estão prontos conforme essa definição, o Roteiro de Testes foi executado com os resultados registrados e as Sprints 9 e 10 entregaram a versão estabilizada, a documentação final e a apresentação.
 
