@@ -1,13 +1,25 @@
-site_name: Plataforma de análise de índices sociais e IDH
-site_description: Documentação do projeto Time Dijkstra
+site_name: Brasil Hub
+site_description: Documentação do projeto Brasil Hub - Equipe Dijkstra
+site_url: https://fga0138-mds-ajax.github.io/2026.2-T02-Dijkstra/
+repo_url: https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Dijkstra
+repo_name: Equipe Dijkstra          
+copyright: Equipe Dijkstra — MDS 2026.2 — UnB/FGA
 
 theme:
   name: material
   language: pt-BR
+  logo: assets/brasil-map.png
+  favicon: assets/brasil-map.png
   features:
     - toc.follow
+    - navigation.footer
+    - navigation.tabs        
+    - navigation.indexes     
+    - navigation.top         
+    - search.highlight
+    - content.code.copy      
   font:
-    text: Inter
+    text: Plus Jakarta Sans
     code: Roboto Mono
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -29,34 +41,96 @@ extra_css:
   - stylesheets/extra.css
 
 markdown_extensions:
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
   - admonition
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist:       
+      custom_checkbox: true
   - tables
 
 nav:
   - Home: index.md
   - Sobre: sobre.md
-  - API e indicadores: api-indicadores.md
-  - Persistência PostgreSQL: persistencia-postgresql.md
+  - Documentação do projeto:
+    - Documento de Visão:
+      - Apresentação: documentos/visao/index.md
+      - Visão Geral do Produto: documentos/visao/visao-geral-produto.md
+      - Visão Geral do Projeto: documentos/visao/visao-geral-projeto.md
+      - Processo de Desenvolvimento: documentos/visao/processo-desenvolvimento.md
+      - Escopo e Backlog: documentos/visao/escopo-backlog.md
+      - Métricas: documentos/visao/metricas.md
+      - Testes de Software: documentos/visao/testes.md
+      - Referências: documentos/visao/referencias.md
+    - Documento de Arquitetura:
+        - Apresentação: documentos/arquitetura/index.md
+        - Introdução: documentos/arquitetura/introducao.md
+        - Representação Arquitetural: documentos/arquitetura/representacao-arquitetural.md
+        - Visões Arquiteturais: documentos/arquitetura/visoes.md
+        - Implantação e Restrições: documentos/arquitetura/implantacao-restricoes.md          
+        - Referências: documentos/arquitetura/referencias.md
+
   - Estratégia:
     - Metodologia: estrategia/metodologia.md
     - Engenharia de Software: estrategia/engsoftware.md
     - DoR e DoD: estrategia/dor-dod.md
   - Gestão de Produto:
     - Solução Proposta: gestao/solucao.md
-    - Protótipos: gestao/prototipos.md
     - Requisitos: gestao/requisitos.md
     - Especificações: gestao/especificacoes.md
   - Acompanhamento:
-    - Cronograma: acompanhamento/cronograma.md
+    - Ponto de Controle 1: acompanhamento/ponto-controle-1.md
+    - Testes Realizados: acompanhamento/testes.md
+    - Sprints:
+      - Sprint 1: acompanhamento/sprints/sprint01/sprint01.md
+      - Sprint 2: acompanhamento/sprints/sprint02/sprint02.md
+      - Sprint 3: 
+        - Visão Geral: acompanhamento/sprints/sprint03/index.md
+        - Dailies: acompanhamento/sprints/sprint03/dailies/dailies.md
+      - Sprint 4: 
+        - Visão Geral: acompanhamento/sprints/sprint04/index.md
+        - Dailies: acompanhamento/sprints/sprint04/dailies/dailies.md
+      - Sprint 5: 
+        - Visão Geral: acompanhamento/sprints/sprint05/index.md
+        - Dailies: acompanhamento/sprints/sprint05/dailies/dailies.md
+      - Sprint 6: 
+        - Visão Geral: acompanhamento/sprints/sprint06/index.md
+        - Dailies: acompanhamento/sprints/sprint06/dailies/dailies.md
+      - Sprint 7: 
+        - Visão Geral: acompanhamento/sprints/sprint07/index.md
+        - Dailies: acompanhamento/sprints/sprint07/dailies/dailies.md
+      - Sprint 8:
+        - Visão Geral: acompanhamento/sprints/sprint08/index.md
+        - Dailies: acompanhamento/sprints/sprint08/dailies/dailies.md
+      - Sprint 9: 
+        - Visão Geral: acompanhamento/sprints/sprint09/index.md
+        - Dailies: acompanhamento/sprints/sprint09/dailies/dailies.md
+      - Sprint 10:
+        - Visão Geral: acompanhamento/sprints/sprint10/index.md
+        - Dailies: acompanhamento/sprints/sprint10/dailies/dailies.md
+
     - Reuniões:
-      - Visão Geral: acompanhamento/reunioes/index.md
+      - PDF das Atas: acompanhamento/reunioes/atas.md
       - Ata Reunião 01: acompanhamento/reunioes/ata01.md
+      - Ata Reunião 02: acompanhamento/reunioes/ata02.md
+      - Ata Reunião 03: acompanhamento/reunioes/ata03.md
+  - Métricas:
+    - GQM de Projeto: metricas/gqm-projeto.md
+    - GQM Negocial: metricas/gqm-negocial.md
   - Padrões:
     - Commits: padroes/commits.md
     - Issues: padroes/issues.md
     - Pull Requests: padroes/pullrequest.md
-  - Ambiente e Docker:
-    - Ambiente: ambiente.md
-    - Integração Contínua (CI): ci.md 
+    - Branch: padroes/branches.md
+    - Revisão: padroes/revisao.md

@@ -931,16 +931,43 @@ html[data-theme="dark"] #seletor-ano {
 
 /*respo legenda do mapa*/
 @media (max-width: 48rem) {
-    .info-estado {
-        transform: scale(0.75);
-        transform-origin: bottom right;
-        margin-top: -10px !important;
-        margin-bottom: -10px !important;
+    .map-container:has(.info-estado.is-aberto) {
+        isolation: auto;
+        z-index: 1200;
+    }
+    
+    .leaflet-top:has(.info-estado.is-aberto) {
+        z-index: 1200;
     }
 
     .info-legenda:has(#seletor-ano) {
-        transform: scale(0.75);
-        transform-origin: bottom right;
+        display: flex;
+        align-items: center;
+        gap: var(--space-1);
+        padding: var(--space-1) var(--space-1-5);
+    }
+
+    #seletor-ano {
+        width: auto;
+        margin-top: 0;
+        padding: 0.2rem var(--space-1);
+    }
+
+    .info-estado:not(.is-aberto) { display: none; }
+
+    .info-estado.is-aberto {
+        position: fixed;
+        inset: auto 0 0 0;
+        margin: 0 !important;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .info-estado.is-aberto .popup-fechar { display: block; }
+
+    .info-estado.is-aberto .popup-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-0) var(--space-2);
     }
 }
 
@@ -970,12 +997,31 @@ html[data-theme="dark"] #seletor-ano {
     min-width: 13rem;
 }
 
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-1);
+}
+
+.popup-header h2,
 .popup-header h4 {
-    margin: 0 0 var(--space-1) 0;
+    margin: 0;
     font-size: var(--font-size-1);
     font-weight: 700;
     color: var(--color-primary);
-    text-decoration: none; /* sem linha embaixo do título */
+    text-align: left;
+    text-decoration: none;
+}
+
+.popup-fechar {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
 }
 
 .popup-body {

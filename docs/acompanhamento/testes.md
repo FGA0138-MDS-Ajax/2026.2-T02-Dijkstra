@@ -2,7 +2,20 @@
 
 Foi estruturada uma estratégia contínua de testes que acompanhou cada entrega desde as primeiras Sprints.
 
-Esta página consolida o que testamos até o encerramento da **Sprint 7 (Release 1)**, como executamos cada nível de verificação, o mapeamento completo dos casos de teste (**TC-01 a TC-12**) definidos no [Documento de Visão](../documentos/visao/testes.md) e as evidências registradas.
+Esta página consolida o que testamos ao longo das **Sprints 1 a 10**, como executamos cada nível de verificação, o mapeamento completo dos casos de teste (**TC-01 a TC-12**) definidos no [Documento de Visão](../documentos/visao/testes.md) e as evidências registradas.
+
+## Resumo da Suíte Automatizada (Homologação)
+
+A verificação e validação do **Brasil Hub** totalizam **301 execuções automatizadas aprovadas** entre testes de back-end no GitHub Actions e testes E2E multi-navegador:
+
+- **Back-end e API (Pytest — 159 testes):** Testes unitários e de integração cobrindo ingestão/higienização de CSV com Pandas, regras de negócio, repositório PostgreSQL, contratos REST, hash `bcrypt` e tempo de resposta (`B-05`).
+- **Front-end e Sistema E2E (Playwright — 142 execuções aprovadas em Chromium, Firefox e WebKit, com 5 casos condicionais pulados):** Testes ponta a ponta em navegador real distribuídos em 6 arquivos de especificação:
+  - `tests/test_front/acessibilidade.spec.js`
+  - `tests/test_front/area-adm.spec.js`
+  - `tests/test_front/erros.spec.js`
+  - `tests/test_front/index.spec.js`
+  - `tests/test_front/mapa.spec.js`
+  - `tests/test_front/valores-oficiais.spec.js`
 
 ---
 
@@ -13,14 +26,14 @@ Ao longo das entregas, dividimos nossa verificação de qualidade em três camad
 ```
 [ Testes Unitários ]       -> Validam regras isoladas (tratamento Pandas, ordenação e cálculos no Service)
         ↓
-[ Testes de Integração ]   -> Validam contratos HTTP entre a API (FastAPI) e a camada de Persistência (SQLite)
+[ Testes de Integração ]   -> Validam contratos HTTP entre a API (FastAPI) e a camada de Persistência (PostgreSQL)
         ↓
 [ Testes de Sistema ]      -> Validam a aplicação integrada pela interface web (Mapa, Filtros, Acessibilidade)
 ```
 
 ### Automação e Integração Contínua (CI)
 
-No back-end, construímos uma suíte com **mais de 100 testes automatizados utilizando Pytest**, integrada ao **GitHub Actions**:
+No back-end, construímos uma suíte com **159 testes automatizados utilizando Pytest**, integrada ao **GitHub Actions**:
 
 - A cada Pull Request aberto para a `developer` ou para a `main`, o pipeline de CI inicializa o ambiente isolado, instala as dependências e executa toda a suíte automatizada.
 - Qualquer falha em teste unitário ou de integração bloqueia o merge, protegendo a branch principal contra regressões.
@@ -54,18 +67,18 @@ A tabela abaixo correlaciona cada caso de teste do Documento de Visão com sua s
 
 | Caso | Requisito | Nível | Como foi testado | Teste(s) responsável(is) / Evidência | Arquivo | Situação |
 | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
-| **TC-01** (Filtrar dados) | B-02 | Unitário | Automatizado | `test_filtros_sao_enviados_como_parametros()`<br>`test_consultar_repassa_filtros_ao_repositorio()`<br>`test_b05_filtros_validos()` | `tests/test_indicador_repository.py`<br>`tests/test_indicador_service.py` | **Aprovado ✅** |
-| **TC-02** (API de filtros) | B-02 | Integração | Automatizado | `test_sucesso_busca_indicadores_via_http()`<br>`test_validacao_estado_vazio()`<br>`test_validacao_dimensao_invalida_ou_vazia()`<br>`test_validacao_periodo_limites_e_tipos_invalidos()` | `tests/test_funcionalidade_api.py` | **Aprovado ✅** |
-| **TC-03** (Exibição no mapa) | B-01 | Sistema | Manual (Interface) | Pintura coroplética das 27 UFs por faixa de IDHM e abertura de detalhes da UF selecionada. Evidências visuais na Seção 4 (`TI-01` a `TI-04`). | `src/frontend/mapa.html`<br>`src/frontend/js/map.js` | **Aprovado ✅** |
-| **TC-04** (Acessibilidade) | B-03 | Sistema | Manual (Interface) | Controles de escala tipográfica (`A+`/`A-`), alternância de tema escuro e modo de alto contraste homologados na barra de navegação (PR #70, #71). | `src/frontend/js/theme.js`<br>`src/frontend/css/variables.css` | **Aprovado ✅** |
-| **TC-05** (Upload de CSV) | B-04 | Sistema / Integração | Misto | **API:** `test_upload_sem_autenticacao_retorna_401()`, `test_upload_valido_retorna_sucesso()`, `test_linha_invalida_nao_grava_linhas_validas()`<br>**UI:** Envio via `painel-adm.html` (PR #60). | `tests/test_upload_indicadores.py`<br>`src/frontend/painel-adm.html` | **Aprovado ✅** |
-| **TC-06** (Desempenho ≤ 3s) | B-05 | Integração | Automatizado | `test_b05_dados_corretos_e_desempenho()` (tempo aferido < 0,5 s via `time.perf_counter()`). | `tests/test_funcionalidade_api.py` | **Aprovado ✅** |
-| **TC-07** (Dispositivos/Telas) | B-08 | Sistema | Manual (Interface) | Validação em Chrome, Firefox e Edge nas resoluções desktop (`1280x950`) e mobile (`360x800`, `414x846`, `712x1138`) na issue S6-02 (PR #63). | `src/frontend/css/style.css` | **Reprovado ❌** |
-| **TC-08** (Senha com hash) | B-09 | Unitário / Integração | Automatizado | `test_autenticacao_sucesso()` (validação `bcrypt` e ocultação de hash)<br>`test_autenticacao_senha_incorreta()`<br>`test_login_com_credenciais_validas()` | `tests/test_auth_service.py`<br>`tests/test_funcionalidade_api.py` | **Aprovado ✅** |
-| **TC-09** (Comparar UFs) | B-06 | Sistema / Integração | Misto | **API/Service:** `test_comparacao_com_sucesso_anos_diferentes()`, `test_integracao_comparar_estados_iguais_mesmo_ano()`, `test_comparacao_sem_anos_encontra_mais_recente_comum()`<br>**UI:** Seleção lado a lado em `comparacao.js` (PR #76). | `tests/test_indicador_service.py`<br>`tests/test_funcionalidade_api.py`<br>`src/frontend/js/comparacao.js` | **Aprovado ✅** |
-| **TC-10** (Gráficos/Tabelas) | B-10 | Sistema / Integração | Misto | **API/Service:** `test_consultar_organizacao_dos_indicadores()`, `test_integracao_consulta_estrutura_tabela_e_grafico()`, `test_integracao_contrato_dados_para_tabela_e_grafico()`<br>**UI:** Sincronização entre gráfico e tabela (PR #78, #79). | `tests/test_indicador_service.py`<br>`tests/test_funcionalidade_api.py` | **Aprovado ✅** |
-| **TC-11** (Linha do tempo) | B-07 | Sistema / Unitário | Implementado (S8) | Funcionalidade entregue na issue **S8-01** (PR #87); testes unitários e de integração da rota de histórico automatizados. Teste de sistema pela interface ainda não executado. | `tests/test_indicador_service.py`<br>`tests/test_funcionalidade_api.py` | **Não executado ⏳** |
-| **TC-12** (Exportação CSV) | B-11 | Sistema | Implementado (S8) | Funcionalidade entregue na issue **S8-02** (PR #86). Teste de sistema pela interface ainda não executado. | `src/frontend/js/export.js` | **Não executado ⏳** |
+| **TC-01** (Filtrar dados) | B-02 | Unitário | Automatizado | `test_filtros_sao_enviados_como_parametros()`<br>`test_consultar_repassa_filtros_ao_repositorio()`<br>`test_b05_filtros_validos()` | `tests/test_indicador_repository.py`<br>`tests/test_indicador_service.py` | **Aprovado ✅ (Ciclo 1)** |
+| **TC-02** (API de filtros) | B-02 | Integração | Automatizado | `test_sucesso_busca_indicadores_via_http()`<br>`test_validacao_estado_vazio()`<br>`test_validacao_dimensao_invalida_ou_vazia()`<br>`test_validacao_periodo_limites_e_tipos_invalidos()` | `tests/test_funcionalidade_api.py` | **Aprovado ✅ (Ciclo 1)** |
+| **TC-03** (Exibição no mapa) | B-01 | Sistema | Misto (Homologação + E2E) | Pintura coroplética das 27 UFs por faixa de IDHM e valores oficiais (1991, 2010 e 2024); suíte E2E `mapa.spec.js` e `valores-oficiais.spec.js`. Evidências em `docs/assets/testes/sistema/TC-03_*.png`. | `src/frontend/js/map.js`<br>`tests/test_front/mapa.spec.js`<br>`tests/test_front/valores-oficiais.spec.js` | **Aprovado ✅ (Ciclo 1)** |
+| **TC-04** (Acessibilidade) | B-03 | Sistema | Misto (Homologação + E2E) | Escala tipográfica (`A+`/`A-`), modo noturno, alto contraste, navegação por Tab e auditoria `axe-core` sem violações críticas (`acessibilidade.spec.js`). Evidências em `docs/assets/testes/sistema/TC-04_*.png`. | `src/frontend/js/theme.js`<br>`tests/test_front/acessibilidade.spec.js` | **Aprovado ✅ (Ciclo 1)** |
+| **TC-05** (Upload de CSV) | B-04 | Sistema / Integração | Misto (API + Homologação + E2E) | **API:** `test_upload_sem_autenticacao_retorna_401()`, `test_upload_valido_retorna_sucesso()`, `test_linha_invalida_nao_grava_linhas_validas()`<br>**UI/E2E:** Fluxo completo em `painel-adm.html` e `area-adm.spec.js`. Evidências em `TC-05_*.png`. | `tests/test_upload_indicadores.py`<br>`tests/test_front/area-adm.spec.js` | **Aprovado ✅ (Ciclo 1)** |
+| **TC-06** (Desempenho ≤ 3s) | B-05 | Integração | Automatizado | `test_b05_dados_corretos_e_desempenho()` (mediana `0,0055s` e máximo `0,0058s` para 50.000 registros). | `tests/test_funcionalidade_api.py` | **Aprovado ✅ (Ciclo 1)** |
+| **TC-07** (Dispositivos/Telas) | B-08 | Sistema | Misto (Homologação + E2E) | **Ciclo 1 (Reprovado):** cabeçalho fixo sobrepunha conteúdo em `360px` (`TC-07_chrome_360px.png`, `TC-07_edge_360px.png`).<br>**Ciclo 2 (Aprovado pós-PR #99 e #105):** validado em `360×800`, `375px` e `1280px` no Chromium, Firefox e WebKit (`TC-07_ciclo2_360px.png`). | `src/frontend/css/style.css`<br>`tests/test_front/acessibilidade.spec.js` | **Aprovado ✅ (Ciclo 2)** |
+| **TC-08** (Senha com hash) | B-09 | Unitário / Integração | Automatizado | **Ciclo 1 (Reprovado — Issue #82):** pendente leitura direta SQL.<br>**Ciclo 2 (Aprovado — 16/16):** `test_autenticacao_sucesso()`, `test_login_com_credenciais_validas()`, `test_senha_administrativa_nao_fica_legivel_no_banco()`. | `tests/test_auth_service.py`<br>`tests/test_funcionalidade_api.py` | **Aprovado ✅ (Ciclo 2)** |
+| **TC-09** (Comparar UFs) | B-06 | Sistema / Integração | Misto (API + Homologação + E2E) | **API/Service:** `test_comparacao_com_sucesso_anos_diferentes()`, `test_integracao_comparar_estados_iguais_mesmo_ano()`<br>**UI/E2E:** DF × BA em 2021 (`TC-09_chrome_DF-BA_2021.png`) e `CT-FE-05` em `mapa.spec.js`. | `tests/test_indicador_service.py`<br>`tests/test_front/mapa.spec.js` | **Aprovado ✅ (Ciclo 1)** |
+| **TC-10** (Gráficos/Tabelas) | B-10 | Sistema / Integração | Misto (API + Homologação + E2E) | **API/Service:** `test_consultar_organizacao_dos_indicadores()`, `test_integracao_contrato_dados_para_tabela_e_grafico()`<br>**UI/E2E:** Coerência com nulos (`TC-10_*.png`) e `CT-FE-02` em `mapa.spec.js`. | `tests/test_indicador_service.py`<br>`tests/test_front/mapa.spec.js` | **Aprovado ✅ (Ciclo 1)** |
+| **TC-11** (Linha do tempo) | B-07 | Sistema / Unitário | Misto (API + Homologação + E2E) | **API/Service:** `test_consultar_historico_ordena_periodos_e_preserva_nulos()`<br>**UI/E2E:** Série `AM` (`longevidade`, 1991–2024, 16 períodos) em `mapa.spec.js` e `erros.spec.js`. Evidência: `TC-11_linha_tempo_AM_longevidade.png`. | `tests/test_indicador_service.py`<br>`tests/test_front/mapa.spec.js` | **Aprovado ✅ (Ciclo 1)** |
+| **TC-12** (Exportação CSV) | B-11 | Sistema | Manual / Automatizado (Playwright) | Download real de `brasil-hub_df_2024.csv` via modal `#dialogo-exportar` (DF / 2024, 4 dimensões) conferido com os valores exibidos na tela. Evidência: `TC-12_painel_exportar_csv.png`. | `src/frontend/js/export.js`<br>`src/frontend/js/export_panel.js` | **Aprovado ✅ (Ciclo 1)** |
 
 ---
 
@@ -80,18 +93,47 @@ Abaixo estão registradas as evidências visuais da integração entre o Mapa In
 | **TI-03 — Filtragem por Dimensão do IDHM e atualização da legenda** | ![Evidência TI-03](../assets/testes/S4-03/TI-03.png) |
 | **TI-04 — Tratamento visual de estado da API e resposta integrada** | ![Evidência TI-04](../assets/testes/S4-03/TI-04.png) |
 
-> **Nota para a Sprint 8 (Issue S8-04):** Os registros detalhados da bateria de homologação de sistema da Sprint 8 (`TC-03`, `TC-04`, `TC-05`, `TC-07`, `TC-09` e `TC-10`), contendo versão/commit, ambiente, dados utilizados, resultado obtido e novas capturas de tela, foram registrados pelos responsáveis pela issue **S8-04**. Os registros detalhados da S8-04 (resultado, reparo, ciclo, data, commit, ambiente, responsável, dados utilizados e evidências) estão na Seção 6.2 de `docs/documentos/visao/testes.md`, e as capturas em `docs/assets/testes/sistema/`.
+### Evidências dos Testes de Sistema (TC-03 a TC-12)
+
+| Caso / Cenário Validado | Evidência Capturada |
+| :--- | :---: |
+| **TC-03 — Mapa Interativo (IDHM Geral 2024 e Filtro Renda)** | ![TC-03 Mapa 2024](../assets/testes/sistema/TC-03_mapa_geral_2024.png)<br>![TC-03 Filtro Renda](../assets/testes/sistema/TC-03_mapa_renda.png) |
+| **TC-04 — Acessibilidade (Modo Noturno e Alto Contraste)** | ![TC-04 Modo Noturno](../assets/testes/sistema/TC-04_modo_noturno.png)<br>![TC-04 Alto Contraste](../assets/testes/sistema/TC-04_contraste.png) |
+| **TC-05 — Upload CSV Administrativo (Válido e Inválido)** | ![TC-05 Upload Válido](../assets/testes/sistema/TC-05_upload_valido.png)<br>![TC-05 Upload Inválido](../assets/testes/sistema/TC-05_upload_invalido.png) |
+| **TC-07 — Responsividade `360px` (Ciclo 1 Reprovado → Ciclo 2 Aprovado)** | ![TC-07 Ciclo 1 Chrome](../assets/testes/sistema/TC-07_chrome_360px.png)<br>![TC-07 Ciclo 2 Aprovado](../assets/testes/sistema/TC-07_ciclo2_360px.png) |
+| **TC-09 — Comparação Lado a Lado (DF × BA em 2021)** | ![TC-09 DF vs BA](../assets/testes/sistema/TC-09_chrome_DF-BA_2021.png) |
+| **TC-10 — Coerência Gráfico/Tabela e Preservação de Nulos (DF 2021 e RR 1991)** | ![TC-10 DF 2021](../assets/testes/sistema/TC-10_chrome_DF_2021.png)<br>![TC-10 RR 1991 Sem Dados](../assets/testes/sistema/TC-10_chrome_RR_1991_sem-dados.png) |
+| **TC-11 — Linha do Tempo Cronológica (AM Longevidade 1991–2024)** | ![TC-11 Linha do Tempo AM](../assets/testes/sistema/TC-11_linha_tempo_AM_longevidade.png) |
+| **TC-12 — Exportação CSV Filtrada (DF 2024)** | ![TC-12 Exportação CSV](../assets/testes/sistema/TC-12_painel_exportar_csv.png) |
+
+> **Registro completo dos ciclos (TC-01 a TC-12):** Os resultados realizados, reparos, histórico de ciclos (incluindo os Ciclos 1 e 2 de **TC-07** e **TC-08**), dados utilizados, commits, ambientes e responsáveis de todos os 12 casos estão documentados na Seção 6.2 de [Testes de Software (Documento de Visão)](../documentos/visao/testes.md), com todas as 23 capturas disponíveis em `docs/assets/testes/sistema/`.
 
 ---
 
 ## 5. Como Executar a Suíte de Testes Localmente
 
-1. Suba o serviço da aplicação com Docker Compose:
+1. Suba o serviço da aplicação e popule a base inicial com Docker Compose:
    ```bash
-   docker compose up -d
+   docker compose up -d --build
+   docker compose exec backend python -m src.data.importar_csv
    ```
 
-2. Execute a suíte completa do Pytest:
+2. Execute a suíte completa de Back-end e API (Pytest — 159 testes):
    ```bash
    python -m pytest -v
+   ```
+
+3. Execute a suíte completa de Front-end / Sistema E2E (Playwright — Chromium, Firefox e WebKit):
+   ```bash
+   npm ci
+   npx playwright install
+   npx playwright test
+   ```
+
+   Para rodar apenas em um navegador (ex.: Chromium) ou em Linux via container oficial do Playwright:
+   ```bash
+   npx playwright test --project=chromium
+
+   # Alternativa em Linux (Ubuntu/Debian) usando Docker:
+   sudo docker run --rm --network host -v $(pwd):/work -w /work mcr.microsoft.com/playwright:v1.65.1-noble npx playwright test
    ```

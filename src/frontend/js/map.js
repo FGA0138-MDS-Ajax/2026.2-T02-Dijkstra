@@ -155,7 +155,11 @@ const isTouch = window.matchMedia("(pointer: coarse)").matches;
     );
 
     let html = `<div class="popup-card">`;
-    html += `<div class="popup-header"><h2>${feature.properties.name} (${anoSelecionado ?? "—"})</h2></div>`;
+    html += `
+            <div class="popup-header">
+                <h2>${feature.properties.name} (${anoSelecionado ?? "—"})</h2>
+                <button type="button" class="popup-fechar" aria-label="Fechar detalhes">&times;</button>
+            </div>`;
     if (doAno.length > 0) {
         html += `<div class="popup-body">`;
         doAno.forEach(ind => {
@@ -206,9 +210,17 @@ const isTouch = window.matchMedia("(pointer: coarse)").matches;
         return this._div;
     };
     infoEstado.update = function () {
-        this._div.innerHTML = estadoSelecionado
-            ? montarPopup(estadoSelecionado)
-            : '<h2>Estado</h2><p class="popup-vazio">Clique em um estado para ver os dados.</p>';
+        if (!estadoSelecionado) {
+            this._div.classList.remove('is-aberto');
+            this._div.innerHTML = '<h2>Estado</h2><p class="popup-vazio">Clique em um estado para ver os dados.</p>';
+            return;
+        }
+        this._div.classList.add('is-aberto');
+        this._div.innerHTML = montarPopup(estadoSelecionado);
+        this._div.querySelector('.popup-fechar')?.addEventListener('click', () => {
+            estadoSelecionado = null;
+            this.update();
+        });
     };
 
     Promise.all([
